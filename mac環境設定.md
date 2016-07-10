@@ -40,10 +40,16 @@ http://www.vim.org/scripts/script.php?script_id=2340
     sudo mv ~/Downloads/molokai.vim ~/.vim/colors/molokai.vim
 
 
-.vimファイル作成
+.vimrcファイル作成
 
-    cp /usr/share/vim/vimrc ~/.vim
+    cp /usr/share/vim/vimrc ~/.vimrc
     vim ~/.vimrc
+
+```.vimrc
+colorscheme molokai
+syntax on
+```
+
 
 [.vimrc]
 
