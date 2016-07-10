@@ -20,13 +20,13 @@ command + kで、
 
 pathを確認して、シンボリックリンク作っておく
 
-```
-$ df
-Filesystem                       512-blocks      Used Available Capacity  iused    ifree %iused  Mounted on
-//GUEST:@128.247.77.200/rasp_smb   27121168   9038040  18083128    34%  4519018  9041564   33%   /Volumes/rasp_smb
+    $ df
+    Filesystem                       512-blocks      Used Available Capacity  iused    ifree %iused  Mounted on
+    //GUEST:@128.247.77.200/rasp_smb   27121168   9038040  18083128    34%  4519018  9041564   33%   /Volumes/rasp_smb
 
-$ ln -s /Volumes/rasp_smb rasp_smb
-```
+    $ ln -s /Volumes/rasp_smb rasp_smb
+
+
 
 ## viに色付け
 
