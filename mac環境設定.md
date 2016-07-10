@@ -51,7 +51,7 @@ vim ~/.vimrc
 
 [.vimrc]
 
-```
+``` :.vimrc
 colorscheme molokai
 syntax on
 ```
