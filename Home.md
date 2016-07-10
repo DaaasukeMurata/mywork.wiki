@@ -1,10 +1,5 @@
 Welcome to the mywiki wiki!
 
-# mac
-
-## lsに色付け
-
-
 
 # ssh
 
