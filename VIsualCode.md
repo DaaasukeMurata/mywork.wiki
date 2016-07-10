@@ -1,20 +1,17 @@
-#VisualCode
-
 <!-- TOC depthFrom:1 depthTo:6 insertAnchor:false orderedList:false updateOnSave:true withLinks:true -->
 
-- [VisualCode](#visualcode)
-	- [markdown preview](#markdown-preview)
-	- [markdown 目次自動生成](#markdown-目次自動生成)
-	- [plugin install方法](#plugin-install方法)
+- [markdown preview](#markdown-preview)
+- [markdown index 自動生成](#markdown-index-自動生成)
+- [plugin install方法](#plugin-install方法)
 
 <!-- /TOC -->
 
-## markdown preview
+# markdown preview
 
 command + V(shift + v)
 
 
-## markdown 目次自動生成
+# markdown index 自動生成
 
 http://qiita.com/bj1024/items/16ec641dc88f74028192
 
@@ -40,12 +37,10 @@ https://marketplace.visualstudio.com/items?itemName=AlanWalk.markdown-toc
 
 
 
-## plugin install方法
+# plugin install方法
 
 コマンドパレット(cmd+P）を表示して次のコマンドを入力
 
     ext install ${library名}
-
-
 
 

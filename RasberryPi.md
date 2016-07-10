@@ -1,19 +1,16 @@
-# index
-
 <!-- TOC depthFrom:1 depthTo:6 insertAnchor:false orderedList:false updateOnSave:true withLinks:true -->
 
-- [index](#index)
-	- [vimの設定](#vim設定)
-		- [vimインストール](#vim)
-		- [color変更](#color変更)
-		- [.vimrc変更点](#vimrc変更点)
-	- [lsのエイリアス設定](#ls設定)
+- [vimの設定](#vim設定)
+	- [vimインストール](#vim)
+	- [color変更](#color変更)
+	- [.vimrc変更点](#vimrc変更点)
+- [lsのエイリアス設定](#ls設定)
 
 <!-- /TOC -->
 
-## vimの設定
+# vimの設定
 
-### vimインストール
+## vimインストール
 
     sudo apt-get install vim
 
@@ -22,7 +19,7 @@
     $ cp /usr/share/vim/vimrc ~/.vimrc
 
 
-### color変更
+## color変更
 
 molokai.vimの取得
 
@@ -33,7 +30,7 @@ molokai.vimの取得
 ・set nocompatible設定
 ・color themeをmolokaiに変更
 
-### .vimrc変更点
+## .vimrc変更点
 
 [~/.vimrc]
 
@@ -52,7 +49,7 @@ molokai.vimの取得
 
 
 
-## lsのエイリアス設定
+# lsのエイリアス設定
 
 ~/.bash_aliases作成
 
