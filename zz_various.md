@@ -3,12 +3,12 @@
 <!-- TOC depthFrom:1 depthTo:6 insertAnchor:false orderedList:false updateOnSave:true withLinks:true -->
 
 - [a variety of](#a-variety-of)
-- [viで矢印キーがBとかになる](#vi矢印b)
+	- [viで矢印キーがBとかになる](#vi矢印b)
 	- [sshの自動化](#ssh自動化)
 
 <!-- /TOC -->
 
-# viで矢印キーがBとかになる
+## viで矢印キーがBとかになる
 
 vi互換が原因らしい。互換モード解除
 
