@@ -1,11 +1,13 @@
 <!-- TOC depthFrom:1 depthTo:6 insertAnchor:false orderedList:false updateOnSave:true withLinks:true -->
 
+- [VisualCode](#visualcode)
 	- [markdown preview](#markdown-preview)
 	- [markdown 目次自動生成](#markdown-目次自動生成)
 	- [plugin install方法](#plugin-install方法)
 
 <!-- /TOC -->
 
+# VisualCode
 
 ## markdown preview
 
