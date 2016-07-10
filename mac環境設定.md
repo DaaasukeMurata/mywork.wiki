@@ -1,16 +1,13 @@
-# mac 環境設定
-
 <!-- TOC depthFrom:1 depthTo:6 insertAnchor:false orderedList:false updateOnSave:true withLinks:true -->
 
-- [mac 環境設定](#mac-環境設定)
-	- [ssh接続時にterminalの色変更](#ssh接続時terminal色変更)
-	- [raspのsambaショートカット作成](#raspsamba作成)
-	- [viに色付け](#vi色付)
-	- [lsに色付け](#ls色付)
+- [ssh接続時にterminalの色変更](#ssh接続時terminal色変更)
+- [raspのsambaショートカット作成](#raspsamba作成)
+- [viに色付け](#vi色付)
+- [lsに色付け](#ls色付)
 
 <!-- /TOC -->
 
-## ssh接続時にterminalの色変更
+# ssh接続時にterminalの色変更
 
 http://labs.septeni.co.jp/entry/20141024/1414120224
 
@@ -44,7 +41,7 @@ fi
 
 
 
-## raspのsambaショートカット作成
+# raspのsambaショートカット作成
 
 command + kで、
 
@@ -62,7 +59,7 @@ pathを確認して、シンボリックリンク作っておく
 
 
 
-## viに色付け
+# viに色付け
 
 http://hiroki-tkg.com/?p=1261
 
@@ -107,7 +104,7 @@ syntax on
 
 
 
-## lsに色付け
+# lsに色付け
 
 `ls -G`
 
