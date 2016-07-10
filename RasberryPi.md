@@ -4,13 +4,16 @@
 
 - [index](#index)
 	- [vimの設定](#vim設定)
+		- [vimインストール](#vim)
+		- [color変更](#color変更)
+		- [.vimrc変更点](#vimrc変更点)
 	- [lsのエイリアス設定](#ls設定)
 
 <!-- /TOC -->
 
 ## vimの設定
 
-vimインストール
+### vimインストール
 
     sudo apt-get install vim
 
@@ -19,12 +22,33 @@ vimインストール
     $ cp /usr/share/vim/vimrc ~/.vimrc
 
 
-set nocompatible設定
+### color変更
 
-    " Uncomment the next line to make Vim more Vi-compatible
-    " NOTE: debian.vim sets 'nocompatible'.  Setting 'compatible' changes numerous
-    " options, so any other options should be set AFTER setting 'compatible'.
-    set nocompatible
+molokai.vimの取得
+
+    $ git clone https://github.com/tomasr/molokai
+    $ mv molokai/colors/molokai.vim ~/.vim/colors/
+
+
+・set nocompatible設定
+・color themeをmolokaiに変更
+
+### .vimrc変更点
+
+[~/.vimrc]
+
+    pi@raspberrypi:~ $ diff /usr/share/vim/vimrc ~/.vimrc
+    15c15,16
+    < "set compatible
+    ---
+    > set nocompatible
+    > 
+    19c20,22
+    < "syntax on
+    ---
+    > syntax on
+    > colorscheme molokai
+    > set t_Co=256
 
 
 

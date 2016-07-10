@@ -32,15 +32,16 @@ $ ln -s /Volumes/rasp_smb rasp_smb
 
 http://hiroki-tkg.com/?p=1261
 
-1.molokai入手
+molokai入手
 
 http://www.vim.org/scripts/script.php?script_id=2340  
-(packageの「molokai.vim」)
+(packageの「molokai.vim」)  
+`$ git clone https://github.com/tomasr/molokai` でもOK
 
-```sh
-mkdir -p ~/.vim/colors
-sudo mv ~/Downloads/molokai.vim ~/.vim/colors/molokai.vim
-```
+
+    mkdir -p ~/.vim/colors
+    sudo mv ~/Downloads/molokai.vim ~/.vim/colors/molokai.vim
+
 
 .vimrcファイル作成
 
@@ -51,7 +52,7 @@ vim ~/.vimrc
 
 [.vimrc]
 
-``` :.vimrc
+```
 colorscheme molokai
 syntax on
 ```
