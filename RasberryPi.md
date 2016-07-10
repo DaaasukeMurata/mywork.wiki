@@ -5,6 +5,7 @@
 	- [color変更](#color変更)
 	- [.vimrc変更点](#vimrc変更点)
 - [lsのエイリアス設定](#ls設定)
+- [ソフトupdate](#update)
 
 <!-- /TOC -->
 
@@ -60,4 +61,8 @@ molokai.vimの取得
     alias l='ls'
     # export LSCOLORS=gxfxcxdxbxegedabagacad
 
+# ソフトupdate
 
+    sudo apt-get update
+    sudo apt-get upgrade
+    sudo rip-update
