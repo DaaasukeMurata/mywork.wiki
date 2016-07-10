@@ -1,3 +1,5 @@
+#VisualCode
+
 <!-- TOC depthFrom:1 depthTo:6 insertAnchor:false orderedList:false updateOnSave:true withLinks:true -->
 
 - [VisualCode](#visualcode)
@@ -7,11 +9,9 @@
 
 <!-- /TOC -->
 
-# VisualCode
-
 ## markdown preview
 
-SHIFT + command + v
+command + V(shift + v)
 
 
 ## markdown 目次自動生成
@@ -26,7 +26,18 @@ https://marketplace.visualstudio.com/items?itemName=AlanWalk.markdown-toc
 
 コマンドパレット(cmd+P）からコマンド実行
 
+[作成]
+
     >TOC Create
+
+[更新（保存したら勝手にされる）]
+
+    >TOC Update
+
+[削除]
+
+    >TOC Update
+
 
 
 ## plugin install方法
