@@ -7,6 +7,47 @@
 
 <!-- /TOC -->
 
+# lubuntu settings
+
+## wifi driver install
+
+32bit版であることに注意
+
+    ── i386
+        ├── bcmwl-kernel-source_6.30.223.248+bdcom-0ubuntu0.2_i386.deb
+        ├── dkms_2.2.0.3-1.1ubuntu5.14.04.7_all.deb
+        ├── fakeroot_1.20-3ubuntu2_i386.deb
+        └── libfakeroot_1.20-3ubuntu2_i386.deb
+
+
+http://packages.ubuntu.com/trusty/i386/libfakeroot/download
+
+http://packages.ubuntu.com/trusty/i386/fakeroot/download
+
+http://packages.ubuntu.com/trusty-updates/all/dkms/download
+
+http://packages.ubuntu.com/trusty-updates/i386/bcmwl-kernel-source/download
+
+
+    $dpkg -i xxxx.deb
+
+## backlightを暗くしたい
+
+    $sudo apt-get install xbacklight
+    $xbacklight -set 40
+
+
+## mozc install
+
+    $sudo apt-get -y install ibus-mozc python-appindicator
+    $sudo reboot
+
+Menu -> Preference -> Keyboard Input Methods
+
+InputMethodでmozcを設定
+
+
+
 # ssh接続時にterminalの色変更
 
 http://labs.septeni.co.jp/entry/20141024/1414120224
