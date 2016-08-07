@@ -7,6 +7,7 @@
 		- [vmdk作成](#vmdk作成)
 		- [Virtual box登録](#virtual-box登録)
 	- [VirtualBox Guest Additionsのinstall](#virtualbox-guest-additionsinstall)
+	- [ROS lubuntu USBを勝手にmountしないようにする](#ros-lubuntu-usb勝手mount)
 	- [毎回実施する手順](#毎回実施手順)
 - [disk permissionの設定(調査中)](#disk-permission設定調査中)
 	- [/dev/disk2の権限変更](#devdisk2権限変更)
@@ -74,7 +75,30 @@ Guest AdditionsのDiscImage挿入し、autorun.sh実行
 http://white-raven.hatenablog.com/entry/2015/02/18/135235
 
 
+## ROS lubuntu USBを勝手にmountしないようにする
 
+UUIDを調べる
+
+    MacbookAir:~ murata$ diskutil info /Volumes/BOOT\ 1/
+    Device Identifier:        disk2s1
+    Device Node:              /dev/disk2s1
+    Volume UUID:              8F245271-6DCD-38B4-969E-AD8953E53399
+
+    MacbookAir:~ murata$ diskutil info /Volumes/FAT32/
+    Device Identifier:        disk2s3
+    Device Node:              /dev/disk2s3
+    Volume UUID:              7DD5E4B1-6F43-3F0D-AFE7-0F40A9EFFD1E
+
+
+/etc/fstabに記載
+
+    $ sudo vi /etc/fstab
+
+    UUID=8F245271-6DCD-38B4-969E-AD8953E53399 none    msdos   rw,noauto
+    UUID=7DD5E4B1-6F43-3F0D-AFE7-0F40A9EFFD1E none    msdos   rw,noauto
+
+
+http://www.zone0.net/jp/2007/fstab01.html
 
 
 ## 毎回実施する手順
