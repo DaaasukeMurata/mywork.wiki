@@ -1,8 +1,10 @@
 <!-- TOC depthFrom:1 depthTo:6 insertAnchor:false orderedList:false updateOnSave:true withLinks:true -->
 
 - [ROS lubuntuをvirtual boxで起動したい](#ros-lubuntuvirtual-box起動)
-	- [VirtualBoxでUSB2.0を使う](#virtualboxusb20使)
+	- [[準備]VirtualBoxでUSB2.0を使う](#準備virtualboxusb20使)
+	- [やりかた](#)
 	- [Plop Boot Manager](#plop-boot-manager)
+	- [VirtualBoxのコマンドを使うやり方](#virtualbox使方)
 - [Arduino library作成](#arduino-library作成)
 	- [The Arduino libraries uses a UppercaseUppercase convention for Library names, and lowercaseUppercase naming convention for the functions.](#the-arduino-libraries-uses-a-uppercaseuppercase-convention-for-library-names-and-lowercaseuppercase-naming-convention-for-the-functions)
 	- [keywords.txt](#keywordstxt)
@@ -17,16 +19,58 @@
 
 # ROS lubuntuをvirtual boxで起動したい
 
-## VirtualBoxでUSB2.0を使う
+## [準備]VirtualBoxでUSB2.0を使う
 
 VirtualBox、インストールしただけではUSB2.0をTargetOSで使えない。
 ExtensionPackのinstallが必要
 
 http://ameblo.jp/apple-ojisan/entry-11120073955.html
 
+## やりかた
+
 ## Plop Boot Manager
 
 http://p--q.blogspot.jp/2015/11/plop-boot-managerusb.html
+
+## VirtualBoxのコマンドを使うやり方
+
+http://p--q.blogspot.jp/2015/11/virtualboxusb1.html
+http://agnipulse.com/2009/07/boot-your-usb-drive-in-virtualbox/
+
+
+http://kokufu.blogspot.jp/2015/09/virtualbox-raw-disk-vmdk.html
+
+
+/dev/disk*のgroupを調べる。以下では、"operator"
+
+    MacbookAir:VirtualBox VMs murata$ ls -al /dev/disk*
+    brw-r-----  1 root  operator    1,   0  8  6 13:41 /dev/disk0
+    brw-r-----  1 root  operator    1,   1  8  6 13:41 /dev/disk0s1
+    brw-r-----  1 root  operator    1,   3  8  6 13:41 /dev/disk0s2
+    brw-r-----  1 root  operator    1,   2  8  6 13:41 /dev/disk0s3
+    brw-r-----  1 root  operator    1,   4  8  6 13:41 /dev/disk1
+    brw-r-----  1 root  operator    1,   5  8  7 12:12 /dev/disk2
+    brw-r-----  1 root  operator    1,   6  8  7 12:12 /dev/disk2s1
+    brw-r-----  1 root  operator    1,   7  8  7 12:12 /dev/disk2s2
+
+
+自分をdiskのgroup(operator)に追加
+
+macの例(ubuntuでは、gpasswd)
+
+    MacbookAir:VirtualBox VMs murata$ sudo dscl . -append /Groups/operator GroupMembership murata
+
+groupを見て、"operator"が追加されているのを確認
+
+    MacbookAir:VirtualBox VMs murata$ groups
+    staff operator everyone localaccounts _appserverusr admin _appserveradm _lpadmin _appstore _lpoperator _developer com.apple.access_ftp com.apple.access_screensharing com.apple.access_ssh
+
+
+vmdk作成
+
+    $ diskutil umount /Volumes/Untitled
+    $ sudo vboxmanage internalcommands createrawvmdk -filename ~/VirtualBox\ VMs/rawdisk2.vmdk -rawdisk /dev/disk2s1
+
 
 
 
