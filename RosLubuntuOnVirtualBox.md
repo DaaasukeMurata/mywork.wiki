@@ -2,33 +2,32 @@
 <!-- TOC depthFrom:1 depthTo:6 insertAnchor:false orderedList:false updateOnSave:true withLinks:true -->
 
 - [ROS lubuntuをvirtual boxで起動したい](#ros-lubuntuvirtual-box起動)
-- [[準備]VirtualBoxでUSB2.0を使う](#準備virtualboxusb20使)
-- [やりかた](#)
-	- [VirtualBoxのコマンドを使うやり方](#virtualbox使方)
+- [VirtualBox ExtensionPackのinstall](#virtualbox-extensionpackinstall)
+- [VirtualBoxのコマンドを使うやり方](#virtualbox使方)
 		- [vmdk作成](#vmdk作成)
 		- [Virtual box登録](#virtual-box登録)
 	- [VirtualBox Guest Additionsのinstall](#virtualbox-guest-additionsinstall)
-		- [毎回実施する手順](#毎回実施手順)
-- [disk permissionの設定](#disk-permission設定)
-		- [/dev/disk2の権限変更](#devdisk2権限変更)
-		- [VirtualBoxをroot権限で実行](#virtualboxroot権限実行)
-		- [/dev/disk*のgroupに入る](#devdiskgroup入)
-- [Plop Boot Managerをつかうやり方](#plop-boot-manager方)
+	- [毎回実施する手順](#毎回実施手順)
+- [disk permissionの設定(調査中)](#disk-permission設定調査中)
+	- [/dev/disk2の権限変更](#devdisk2権限変更)
+	- [VirtualBoxをroot権限で実行](#virtualboxroot権限実行)
+	- [/dev/disk*のgroupに入る](#devdiskgroup入)
+- [Plop Boot Managerをつかうやり方(未解決)](#plop-boot-manager方未解決)
+- [VirtalBox GuestOSでUSB認識しない場合](#virtalbox-guestosusb認識場合)
 
 <!-- /TOC -->
 
 # ROS lubuntuをvirtual boxで起動したい
 
-# [準備]VirtualBoxでUSB2.0を使う
+# VirtualBox ExtensionPackのinstall
 
 VirtualBox、インストールしただけではUSB2.0をGuestOSで使えない。
 ExtensionPackのinstallが必要
 
 http://ameblo.jp/apple-ojisan/entry-11120073955.html
 
-# やりかた
 
-## VirtualBoxのコマンドを使うやり方
+# VirtualBoxのコマンドを使うやり方
 
 http://p--q.blogspot.jp/2015/11/virtualboxusb1.html
 http://agnipulse.com/2009/07/boot-your-usb-drive-in-virtualbox/
@@ -38,7 +37,9 @@ http://agnipulse.com/2009/07/boot-your-usb-drive-in-virtualbox/
 
 USB umount
 
-    $ diskutil umount /Volumes/Untitled
+    $ diskutil umount /Volumes/BOOT
+    $ diskutil umount /Volumes/FAT32
+
 
 vmdk作成
 
@@ -76,30 +77,43 @@ http://white-raven.hatenablog.com/entry/2015/02/18/135235
 
 
 
-### 毎回実施する手順
+## 毎回実施する手順
 
-- USB umount'$ diskutil umount /Volumes/Untitled'
+
+- disk番号確認
+
+    $ diskutil list
+
+- /dev/disk2の権限変更
+
+    $ sudo chmod 666 /dev/disk2
+
+- USB umount
+
+    $ diskutil umount /Volumes/BOOT
+    $ diskutil umount /Volume/FAST32
 
 - VirtualBox起動、実行
 
 
 
 
-# disk permissionの設定
+
+# disk permissionの設定(調査中)
 
 8/6 今のところいい解決方法が見つかっていない
 
-### /dev/disk2の権限変更
+## /dev/disk2の権限変更
 
     & sudo chmod 666 /dev/disk2
 
 結果OK。ただUSB抜き差しで元に戻ってしまうため、毎回必要。
 
-### VirtualBoxをroot権限で実行
+## VirtualBoxをroot権限で実行
 
 未実施。
 
-### /dev/disk*のgroupに入る
+## /dev/disk*のgroupに入る
 
 http://kokufu.blogspot.jp/2015/09/virtualbox-raw-disk-vmdk.html
 
@@ -133,14 +147,22 @@ http://apple.stackexchange.com/questions/114514/can-the-default-permissions-on-d
 
 
 
-# Plop Boot Managerをつかうやり方
+# Plop Boot Managerをつかうやり方(未解決)
 
 http://p--q.blogspot.jp/2015/11/plop-boot-managerusb.html
 
 試してみたけど、usbをうまく認識してくれなかった。未解決。
 
 
+# VirtalBox GuestOSでUSB認識しない場合
 
+- HostOSにUSB認識させる
+
+- VirtualBox 仮想マシンの設定 -> ポート -> USB にUSB追加。メーカ、製品名、シリアルNoを空白に
+
+- GuestOS起動
+
+- GuestOS起動中にUSB挿入
 
 
 
