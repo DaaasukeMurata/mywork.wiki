@@ -54,8 +54,9 @@ vmdk作成
 
 Virtual box登録
 
+![img/virtualbox1.png](img/virtualbox1.png)
 
-
+![img/virtualbox2.png](img/virtualbox2.png)
 
 
 ## disk permissionの設定
