@@ -3,11 +3,15 @@
 - [ROS lubuntuをvirtual boxで起動したい](#ros-lubuntuvirtual-box起動)
 	- [[準備]VirtualBoxでUSB2.0を使う](#準備virtualboxusb20使)
 	- [やりかた](#)
-	- [Plop Boot Manager](#plop-boot-manager)
 	- [VirtualBoxのコマンドを使うやり方](#virtualbox使方)
+		- [vmdk作成](#vmdk作成)
+		- [Virtual box登録](#virtual-box登録)
+		- [毎回実施する手順](#毎回実施手順)
 	- [disk permissionの設定](#disk-permission設定)
-		- [](#)
-		- [](#)
+		- [/dev/disk2の権限変更](#devdisk2権限変更)
+		- [VirtualBoxをroot権限で実行](#virtualboxroot権限実行)
+		- [/dev/disk*のgroupに入る](#devdiskgroup入)
+	- [Plop Boot Managerをつかうやり方](#plop-boot-manager方)
 - [Arduino library作成](#arduino-library作成)
 	- [The Arduino libraries uses a UppercaseUppercase convention for Library names, and lowercaseUppercase naming convention for the functions.](#the-arduino-libraries-uses-a-uppercaseuppercase-convention-for-library-names-and-lowercaseuppercase-naming-convention-for-the-functions)
 	- [keywords.txt](#keywordstxt)
@@ -31,17 +35,13 @@ http://ameblo.jp/apple-ojisan/entry-11120073955.html
 
 ## やりかた
 
-## Plop Boot Manager
-
-http://p--q.blogspot.jp/2015/11/plop-boot-managerusb.html
-
 ## VirtualBoxのコマンドを使うやり方
 
 http://p--q.blogspot.jp/2015/11/virtualboxusb1.html
 http://agnipulse.com/2009/07/boot-your-usb-drive-in-virtualbox/
 
 
-vmdk作成
+### vmdk作成
 
 USB umount
 
@@ -52,21 +52,42 @@ vmdk作成
     $ sudo vboxmanage internalcommands createrawvmdk -filename ~/VirtualBox\ VMs/USB_disk2.vmdk -rawdisk /dev/disk2
     $ sudo chmod 666 USB_disk2.bmdk
 
-Virtual box登録
+### Virtual box登録
+
+ストレージに、vmdk登録。
+エラーが出る場合は、vmdkファイルのpermission確認。
 
 ![img/virtualbox1.png](img/virtualbox1.png)
+
+PAEを有効にしないと起動しない(ROS lubuntu がi386だから？)
 
 ![img/virtualbox2.png](img/virtualbox2.png)
 
 
+### 毎回実施する手順
+
+- USB umount'$ diskutil umount /Volumes/Untitled'
+
+- VirtualBox起動、実行
+
+
+
+
 ## disk permissionの設定
 
-###
+8/6 今のところいい解決方法が見つかっていない
 
+### /dev/disk2の権限変更
 
-###
+    & sudo chmod 666 /dev/disk2
 
-いい解決方法がない。
+結果OK。ただUSB抜き差しで元に戻ってしまうため、毎回必要。
+
+### VirtualBoxをroot権限で実行
+
+未実施。
+
+### /dev/disk*のgroupに入る
 
 http://kokufu.blogspot.jp/2015/09/virtualbox-raw-disk-vmdk.html
 
@@ -97,6 +118,14 @@ groupを見て、"operator"が追加されているのを確認
 結果NG, mac os xではgroupのoperatorに、write権限がない。
 
 http://apple.stackexchange.com/questions/114514/can-the-default-permissions-on-dev-disk-be-changed
+
+
+
+## Plop Boot Managerをつかうやり方
+
+http://p--q.blogspot.jp/2015/11/plop-boot-managerusb.html
+
+試してみたけど、usbをうまく認識してくれなかった。未解決。
 
 
 
