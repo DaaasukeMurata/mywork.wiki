@@ -5,6 +5,9 @@
 	- [やりかた](#)
 	- [Plop Boot Manager](#plop-boot-manager)
 	- [VirtualBoxのコマンドを使うやり方](#virtualbox使方)
+	- [disk permissionの設定](#disk-permission設定)
+		- [](#)
+		- [](#)
 - [Arduino library作成](#arduino-library作成)
 	- [The Arduino libraries uses a UppercaseUppercase convention for Library names, and lowercaseUppercase naming convention for the functions.](#the-arduino-libraries-uses-a-uppercaseuppercase-convention-for-library-names-and-lowercaseuppercase-naming-convention-for-the-functions)
 	- [keywords.txt](#keywordstxt)
@@ -38,8 +41,33 @@ http://p--q.blogspot.jp/2015/11/virtualboxusb1.html
 http://agnipulse.com/2009/07/boot-your-usb-drive-in-virtualbox/
 
 
-http://kokufu.blogspot.jp/2015/09/virtualbox-raw-disk-vmdk.html
+vmdk作成
 
+USB umount
+
+    $ diskutil umount /Volumes/Untitled
+
+vmdk作成
+
+    $ sudo vboxmanage internalcommands createrawvmdk -filename ~/VirtualBox\ VMs/USB_disk2.vmdk -rawdisk /dev/disk2
+    $ sudo chmod 666 USB_disk2.bmdk
+
+Virtual box登録
+
+
+
+
+
+## disk permissionの設定
+
+###
+
+
+###
+
+いい解決方法がない。
+
+http://kokufu.blogspot.jp/2015/09/virtualbox-raw-disk-vmdk.html
 
 /dev/disk*のgroupを調べる。以下では、"operator"
 
@@ -58,18 +86,17 @@ http://kokufu.blogspot.jp/2015/09/virtualbox-raw-disk-vmdk.html
 
 macの例(ubuntuでは、gpasswd)
 
-    MacbookAir:VirtualBox VMs murata$ sudo dscl . -append /Groups/operator GroupMembership murata
+    $ sudo dscl . -append /Groups/operator GroupMembership murata
 
 groupを見て、"operator"が追加されているのを確認
 
     MacbookAir:VirtualBox VMs murata$ groups
     staff operator everyone localaccounts _appserverusr admin _appserveradm _lpadmin _appstore _lpoperator _developer com.apple.access_ftp com.apple.access_screensharing com.apple.access_ssh
 
+結果NG, mac os xではgroupのoperatorに、write権限がない。
 
-vmdk作成
+http://apple.stackexchange.com/questions/114514/can-the-default-permissions-on-dev-disk-be-changed
 
-    $ diskutil umount /Volumes/Untitled
-    $ sudo vboxmanage internalcommands createrawvmdk -filename ~/VirtualBox\ VMs/rawdisk2.vmdk -rawdisk /dev/disk2s1
 
 
 
