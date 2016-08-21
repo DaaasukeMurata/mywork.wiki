@@ -3,10 +3,12 @@
 
 - [ROS lubuntuをvirtual boxで起動したい](#ros-lubuntuvirtual-box起動)
 - [VirtualBox ExtensionPackのinstall](#virtualbox-extensionpackinstall)
-- [VirtualBoxのコマンドを使うやり方](#virtualbox使方)
+- [/dev/disk*を仮想ドライブに割当、起動](#devdisk仮想割当起動)
 		- [vmdk作成](#vmdk作成)
 		- [Virtual box登録](#virtual-box登録)
 	- [VirtualBox Guest Additionsのinstall](#virtualbox-guest-additionsinstall)
+	- [VirtualBox Network設定の変更](#virtualbox-network設定変更)
+	- [USB Joystickをlubuntuで使用](#usb-joysticklubuntu使用)
 	- [ROS lubuntu USBを勝手にmountしないようにする](#ros-lubuntu-usb勝手mount)
 	- [毎回実施する手順](#毎回実施手順)
 - [disk permissionの設定(調査中)](#disk-permission設定調査中)
@@ -28,7 +30,8 @@ ExtensionPackのinstallが必要
 http://ameblo.jp/apple-ojisan/entry-11120073955.html
 
 
-# VirtualBoxのコマンドを使うやり方
+
+# /dev/disk*を仮想ドライブに割当、起動
 
 http://p--q.blogspot.jp/2015/11/virtualboxusb1.html
 http://agnipulse.com/2009/07/boot-your-usb-drive-in-virtualbox/
@@ -45,7 +48,7 @@ USB umount
 vmdk作成
 
     $ sudo vboxmanage internalcommands createrawvmdk -filename ~/VirtualBox\ VMs/USB_disk2.vmdk -rawdisk /dev/disk2
-    $ sudo chmod 666 USB_disk2.bmdk
+    $ sudo chmod 666 USB_disk2.vmdk
 
 ### Virtual box登録
 
@@ -54,25 +57,60 @@ vmdk作成
 
 ![img/virtualbox1.png](img/virtualbox1.png)
 
-PAEを有効にしないと起動しない(ROS lubuntu がi386だから？)
+PAEを有効に変更。(lubuntuが32bit(i386)のため)
 
 ![img/virtualbox2.png](img/virtualbox2.png)
 
 
 ## VirtualBox Guest Additionsのinstall
 
-GustOS Typeをubuntu 32bitに
+GustOS Typeをubuntu 32bitに変更。
 
 ![img/virtualbox3.png](img/virtualbox3.png)
 
-Guest AdditionsのDiscImage挿入し、autorun.sh実行
+GuestOS起動
 
--> 解像度が変更できるようになった。
+Virtualbox Menu -> デバイス -> Guest AdditionsのDiscImage挿入
 
-[一応memo]
+autorun.sh実行し、インストール。
 
-先にこれもやってみたけど、これだけではダメだった
-http://white-raven.hatenablog.com/entry/2015/02/18/135235
+[動作確認]
+
+解像度が変更できるようになるはず。
+
+
+## VirtualBox Network設定の変更
+
+Virtual box GuestOSの設定 -> ネットワーク
+
+
+defaultのNAT設定では、"rasberrypi-<yourname>"などの、名前で解決できなかったため、ブリッジモードに変更。
+
+![img/virtualbox4.png](img/virtualbox4.png)
+
+[動作確認]
+
+    oftec@oftec$ ssh pi@raspberrypi-<yourname>
+
+で接続できればOK
+
+## USB Joystickをlubuntuで使用
+
+Virtual box GuestOSの設定 -> ポート -> USB からデバイスフィルター追加。
+
+![img/virtualbox5.png](img/virtualbox5.png)
+
+[動作確認]
+
+    oftec@oftec$ ls /dev/input/js*
+
+でjsの番号調べて
+
+    oftec@oftec$ jstest /dev/input/js*
+
+で動けばOK
+
+
 
 
 ## ROS lubuntu USBを勝手にmountしないようにする
@@ -112,7 +150,7 @@ http://www.zone0.net/jp/2007/fstab01.html
 
     $ sudo chmod 666 /dev/disk2
 
-- USB umount
+- USB umount（上の/etc/fstabの設定で、自動マウントを無効にしていれば必要なし）
 
     $ diskutil umount /Volumes/BOOT
     $ diskutil umount /Volume/FAST32
