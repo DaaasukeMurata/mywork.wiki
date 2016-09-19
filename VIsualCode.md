@@ -1,10 +1,52 @@
 <!-- TOC depthFrom:1 depthTo:6 insertAnchor:false orderedList:false updateOnSave:true withLinks:true -->
 
+- [複数PCで設定同期、SettingSync](#複数pc設定同期settingsync)
+    - [初回環境設定](#初回環境設定)
+- [設定Upload & Download](#設定upload-download)
 - [markdown preview](#markdown-preview)
 - [markdown index 自動生成](#markdown-index-自動生成)
 - [plugin install方法](#plugin-install方法)
 
 <!-- /TOC -->
+
+# 複数PCで設定同期、SettingSync
+
+http://www.atmarkit.co.jp/ait/articles/1606/22/news044_3.html
+
+## 初回環境設定
+
+- 拡張機能、"Visual studio Code Setting Sync" install
+
+
+- github personal access token取得
+  - 作成した時に、表示されるtoken（ランダムな文字列の並び）をメモっておくこと。
+
+# 設定Upload & Download
+
+[Upload ]
+```
+> sync: Upload
+```
+
+personal access tokenを要求されるので、入力。
+
+Uploadしたginst IDが表示されるので、メモっておく。
+
+
+[Download]
+```
+> sync: Download Setting
+```
+personal access token, ginst IDを聞かれるので入力。
+
+ginst IDは、
+```
+<script src="https://gist.github.com/DaaasukeMurata/XXXXXXX.js"></script>`
+```
+の、XXXXの部分。
+
+
+
 
 # markdown preview
 
