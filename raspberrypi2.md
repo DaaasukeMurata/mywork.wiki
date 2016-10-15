@@ -55,12 +55,18 @@ swap確保
 $ sudo apt-get install linux-firmware
 ```
 
+## desktop install
+```
+$ sudo apt-get install lubuntu-desktop
+```
+
+
 ## SSH
 ```
 $ sudo apt-get install openssh-server
 ```
 
-静的ip
+静的ipに変更
 ```
 $ /etc/network/interface
 
@@ -71,17 +77,10 @@ address 128.247.77.200 #任意
 netmask 255.255.255.0
 ```
 
-
-## desktop install
-```
-$ sudo apt-get install lubuntu-desktop
-```
-
-
-
 ## avahi daemon
 ```
 $ sudo apt-get install avahi-daemon
+
 $ sudo vi /etc/hostname
 rpi2-daisuke # 任意
 
@@ -89,6 +88,19 @@ $ sudo vi /etc/hosts
 127.0.1.1    rpi2-daisuke # /etc/hostnameと同じ名称に変更
 ```
 
+## vnc server
+```
+$ sudo apt-get tightvncserver
+```
+
+lubuntu用に設定
+```
+$ vi ~/.vnc/xstartup
+``
+#/etc/X11/Xsession
+openbox &
+/usr/bin/lxsession -s Lubuntu -e LXDE &
+```
 
 
 
