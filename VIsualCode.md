@@ -1,5 +1,6 @@
 <!-- TOC depthFrom:1 depthTo:6 insertAnchor:false orderedList:false updateOnSave:true withLinks:true -->
 
+- [virtual box で黒画面になる](#virtual-box-黒画面)
 - [複数PCで設定同期、SettingSync](#複数pc設定同期settingsync)
     - [初回環境設定](#初回環境設定)
 - [設定Upload & Download](#設定upload-download)
@@ -8,6 +9,24 @@
 - [plugin install方法](#plugin-install方法)
 
 <!-- /TOC -->
+
+# virtual box で黒画面になる
+
+```
+$ vi ~/.bashrc
+
+alias code='code --disable-gpu'
+```
+
+ubuntu lancher
+
+```
+$ sudo vi /usr/share/applicaitons/code.desktop
+
+Exec=/usr/share/code/code --disable-gpu --new-window %U
+```
+
+
 
 # 複数PCで設定同期、SettingSync
 

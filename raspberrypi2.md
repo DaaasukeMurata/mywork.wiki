@@ -1,13 +1,14 @@
-reference:
+## reference:
 http://qiita.com/mechamogera/items/2c21b125937b70a80aca
 https://tiryoh.com/blog/archives/859
 https://wiki.ubuntu.com/ARM/RaspberryPi#Download-1
 
-imageのDownload
+## ubuntu 14.04 image
+
+Download
 https://wiki.ubuntu.com/ARM/RaspberryPi#Download-1
 
 file :2015-04-06-ubuntu-trusty.zip
-
 
 macでimageをsdカードに書き込み
 
@@ -24,13 +25,15 @@ mac$ sudo dd bs=1m if=./2015-04-06-ubuntu-trusty.img of=/dev/rdisk2
 以下、RaspberryPi2での操作
 
 
-起動後、優先でinternet接続し、
+## apt-get
+
+ 起動後、有線でinternet接続し、
 ```
 $ sudo apt-get update
 $ sudo apt-get upgrade
 ```
 
-領域増加
+## 領域増加
 ```
 $ sudo fdisk /dev/mmcblk0
 # 削除 (d, 2)
@@ -48,17 +51,34 @@ swap確保
 $ sudo apt-get install dphys-swapfile
 ```
 
-wifi追加
+## wifi用ソフト追加
 ```
 $ sudo apt-get install linux-firmware
 ```
 
-desktop
+## SSH
 ```
-$ sudo apt-get install lubuntu-desktop
+$ sudo apt-get install openssh-server
+
+
+#静的ip
+$ sudo vi /etc/hosts
+
+#eth0設定をコメントアウトし、下記に修正
+allow-hotplug eth0
+iface eth0 inet static
+address 128.247.77.200 #任意
+netmask 255.255.255.0
 ```
 
-avali daemon
+
+```
+/etc/network/interface
+
+```
+
+
+## avahi daemon
 ```
 $ sudo apt-get install avahi-daemon
 $ sudo vi /etc/hostname
@@ -68,18 +88,11 @@ $ sudo vi /etc/hosts
 127.0.1.1    rpi2-daisuke # /etc/hostnameと同じ名称に変更
 ```
 
-SSH
+
+
+## desktop install
 ```
-$ sudo apt-get install openssh-server
+$ sudo apt-get install lubuntu-desktop
 ```
 
-SSH用に、ipadress static化
-```
-/etc/network/interface
 
-#eth0設定をコメントアウトし、下記に修正
-allow-hotplug eth0
-iface eth0 inet static
-address 128.247.77.200 #任意
-netmask 255.255.255.0
-```
