@@ -1,9 +1,26 @@
-## reference:
+<!-- TOC -->
+
+- [reference:](#reference)
+- [ubuntu 14.04 install](#ubuntu-1404-install)
+- [環境設定](#環境設定)
+    - [apt-get](#apt-get)
+    - [領域増加](#領域増加)
+    - [wifi用ソフト追加](#wifi用追加)
+    - [desktop install](#desktop-install)
+    - [SSH](#ssh)
+    - [avahi daemon](#avahi-daemon)
+    - [vnc server](#vnc-server)
+- [ROS](#ros)
+
+<!-- /TOC -->
+
+# reference:
 http://qiita.com/mechamogera/items/2c21b125937b70a80aca
 https://tiryoh.com/blog/archives/859
 https://wiki.ubuntu.com/ARM/RaspberryPi#Download-1
 
-## ubuntu 14.04 image
+
+# ubuntu 14.04 install
 
 Download
 https://wiki.ubuntu.com/ARM/RaspberryPi#Download-1
@@ -22,8 +39,9 @@ mac$ diskutil umountDisk /dev/disk2
 mac$ sudo dd bs=1m if=./2015-04-06-ubuntu-trusty.img of=/dev/rdisk2
 ```
 
-以下、RaspberryPi2での操作
+# 環境設定
 
+以下、RaspberryPi2での操作
 
 ## apt-get
 
@@ -77,6 +95,19 @@ address 128.247.77.200 #任意
 netmask 255.255.255.0
 ```
 
+terminalの$より前色変更（PCと間違えるため）
+```
+$ vi ~/.bashrc
+
+export PS1="\[\e]0;\u@\h: \w\a\]${debian_chroot:+($debian_chroot)}\[\033[1;33m\]\h:\W$\[\033[0m\] "
+```
+
+http://www.yoheim.net/blog.php?q=20140309
+
+http://d.hatena.ne.jp/riocampos+tech/20130528/p6
+
+
+
 ## avahi daemon
 ```
 $ sudo apt-get install avahi-daemon
@@ -93,14 +124,17 @@ $ sudo vi /etc/hosts
 $ sudo apt-get tightvncserver
 ```
 
-lubuntu用に設定
+lubuntu用に設定。
 ```
 $ vi ~/.vnc/xstartup
-``
+
 #/etc/X11/Xsession
 openbox &
 /usr/bin/lxsession -s Lubuntu -e LXDE &
 ```
+
+
+# ROS
 
 
 
