@@ -23,7 +23,7 @@ ubuntu lancher
 ```
 $ sudo vi /usr/share/applicaitons/code.desktop
 
-Exec=/usr/share/code/code --disable-gpu --new-window %U
+Exe=/usr/share/code/code --disable-gpu %U
 ```
 
 
