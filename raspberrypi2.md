@@ -11,9 +11,12 @@
     - [SSH](#ssh)
     - [avahi daemon](#avahi-daemon)
     - [vnc server](#vnc-server)
+    - [CUI起動](#cui起動)
 - [ROS](#ros)
     - [reference](#reference)
 - [ros indigo install](#ros-indigo-install)
+    - [準備](#準備)
+    - [環境設定](#環境設定)
 
 <!-- /TOC -->
 
@@ -137,6 +140,19 @@ openbox &
 /usr/bin/lxsession -s Lubuntu -e LXDE &
 ```
 
+## CUI起動
+
+http://note.kurodigi.com/ubuntu1404-cuilaunch/
+
+```
+rpi2$ sudo vi /etc/init/lightdm.override
+
+manual
+```
+
+
+
+
 
 # ROS
 
@@ -146,7 +162,7 @@ http://wiki.ros.org/ja/indigo/Installation/Ubuntu
 
 # ros indigo install
 
-準備
+## 準備
 ```
 rpi2$ sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu trusty main" > /etc/apt/sources.list.d/ros-latest.list'
 
@@ -155,7 +171,7 @@ rpi2$ wget http://packages.ros.org/ros.key -O - | sudo apt-key add -
 
 // update
 rpi2$ sudo apt-get update
-
+```
 
 ROSベース: (最小構成) ROSパッケージ, ビルド, 通信ライブラリ. GUIツールの付属なし. 
 ```
