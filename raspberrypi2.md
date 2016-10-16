@@ -38,9 +38,9 @@ macでimageをsdカードに書き込み
 
 ```
 mac$ diskutil list
-// /dev/disk*の番号確認
+ # /dev/disk*の番号確認
 
-// 以下、/dev/disk2の場合
+ # 以下、/dev/disk2の場合
 mac$ diskutil umount /dev/disk2
 mac$ diskutil umountDisk /dev/disk2
 mac$ sudo dd bs=1m if=./2015-04-06-ubuntu-trusty.img of=/dev/rdisk2
@@ -95,7 +95,7 @@ rpi2$ sudo apt-get install openssh-server
 ```
 rpi2$ /etc/network/interface
 
-// eth0設定をコメントアウトし、下記に修正
+ # eth0設定をコメントアウトし、下記に修正
 allow-hotplug eth0
 iface eth0 inet static
 address 128.247.77.200 #任意
@@ -134,7 +134,9 @@ rpi2$ sudo apt-get tightvncserver
 lubuntu用に設定。
 ```
 rpi2$ vi ~/.vnc/xstartup
-
+```
+[~/.vnc/xstartup]
+```xstartup
 #/etc/X11/Xsession
 openbox &
 /usr/bin/lxsession -s Lubuntu -e LXDE &
@@ -146,11 +148,45 @@ http://note.kurodigi.com/ubuntu1404-cuilaunch/
 
 ```
 rpi2$ sudo vi /etc/init/lightdm.override
-
+```
+lightdm.override
+```lightdm.override
 manual
 ```
 
+vncでwifiの設定が出来ない場合
 
+http://askubuntu.com/questions/668411/failed-to-add-activate-connection-32-insufficient-privileges
+
+■初回のみ。
+
+policyファイル作成してコピー
+```
+rpi2$ vi org.freedesktop.NetworkManager.pkla
+```
+```org.freedesktop.NetworkManager.pkla
+[nm-applet]
+Identity=unix-group:netdev
+Action=org.freedesktop.NetworkManager.*
+ResultAny=yes
+ResultInactive=no
+ResultActive=yes
+```
+```
+rpi2$ sudo cp org.freedesktop.NetworkManager.pkla /etc/polkit-1/localauthority/50-local.d/
+```
+
+netdev groupに追加
+```
+rpi2$ sudo usermod -aG netdev user-name
+rpi2$ sudo reboot
+```
+
+■毎回実施
+```
+rpi2$ /usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1
+rpi2$ tightvncserver -geometry 640x480
+```
 
 
 
@@ -166,10 +202,10 @@ http://wiki.ros.org/ja/indigo/Installation/Ubuntu
 ```
 rpi2$ sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu trusty main" > /etc/apt/sources.list.d/ros-latest.list'
 
-// 公開鍵の設定
+ # 公開鍵の設定
 rpi2$ wget http://packages.ros.org/ros.key -O - | sudo apt-key add -
 
-// update
+ # update
 rpi2$ sudo apt-get update
 ```
 
