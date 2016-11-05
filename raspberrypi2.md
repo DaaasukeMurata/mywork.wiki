@@ -150,8 +150,7 @@ http://note.kurodigi.com/ubuntu1404-cuilaunch/
 rpi2$ sudo vi /etc/init/lightdm.override
 ```
 lightdm.override
-```
-lightdm.override
+```lightdm.override
 manual
 ```
 
