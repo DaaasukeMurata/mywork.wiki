@@ -7,9 +7,9 @@
     - [anaconda install](#anaconda-install)
     - [実行環境の変更](#%E5%AE%9F%E8%A1%8C%E7%92%B0%E5%A2%83%E3%81%AE%E5%A4%89%E6%9B%B4)
 - [Tensorflow](#tensorflow)
-    - [Tensorflow install](#tensorflow-install)
-    - [conda environment作成](#conda-environment%E4%BD%9C%E6%88%90)
-    - [Tensorflow install on conda](#tensorflow-install-on-conda)
+    - [install](#install)
+        - [conda environment作成](#conda-environment%E4%BD%9C%E6%88%90)
+        - [Tensorflow install on conda](#tensorflow-install-on-conda)
     - [使い方](#%E4%BD%BF%E3%81%84%E6%96%B9)
     - [動作確認](#%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D)
 
@@ -77,21 +77,21 @@ $ pyenv global anaconda2-4.1.1
 
 # Tensorflow
 
-## Tensorflow install
+## install
 
 [reference]  
 https://www.tensorflow.org/versions/master/get_started/os_setup.html  
 -> Virtualenv install
 
 
-## conda environment作成
+### conda environment作成
 
 ```
 # Python 2.7
 $ conda create -n tensorflow python=2.7
 ```
 
-## Tensorflow install on conda
+### Tensorflow install on conda
 
 ```
 $ source activate tensorflow
