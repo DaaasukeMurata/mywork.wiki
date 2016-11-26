@@ -12,6 +12,9 @@
         - [Tensorflow install on conda](#tensorflow-install-on-conda)
     - [使い方](#%E4%BD%BF%E3%81%84%E6%96%B9)
     - [動作確認](#%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D)
+    - [python package install](#python-package-install)
+        - [matlibplot](#matlibplot)
+        - [pandas](#pandas)
 
 <!-- /TOC -->
 
@@ -142,4 +145,44 @@ I tensorflow/core/common_runtime/local_device.cc:25] Local device intra op paral
 I tensorflow/core/common_runtime/local_session.cc:45] Local session inter op parallelism threads: 4
 hello, tensorflow!
 ```
+
+## python package install
+
+### matlibplot
+
+```
+(tensorflow)$ conda install matlibplot 
+```
+
+動作確認
+```
+(tensorflow)$ python -c 'import matplotlib.pyplot as pyplot; pyplot.pie([1,2,3]); pyplot.show()'
+```
+
+表示にはjupyterではいらなかった、`pyplot.show()`がいることに注意。
+
+
+
+
+以下、いらないかも
+
+macでは、xcode command line toolのinstall
+
+```
+$ xcode-select --install
+```
+[reference]  
+http://qiita.com/saj_kz/items/40dbfbb84dabcd2a9b46
+
+
+
+
+
+
+### pandas
+
+```
+(tensorflow)$ conda install pandas
+```
+
 
