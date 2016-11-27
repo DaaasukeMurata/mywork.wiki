@@ -2,7 +2,7 @@
 
 - [python 環境](#python-%E7%92%B0%E5%A2%83)
     - [pyenv install](#pyenv-install)
-        - [pyenv install - macの場合(ubuntuの場合、別項目)](#pyenv-install---mac%E3%81%AE%E5%A0%B4%E5%90%88ubuntu%E3%81%AE%E5%A0%B4%E5%90%88%E5%88%A5%E9%A0%85%E7%9B%AE)
+        - [pyenv install - macの場合](#pyenv-install---mac%E3%81%AE%E5%A0%B4%E5%90%88)
         - [pyenv install - ubuntuの場合](#pyenv-install---ubuntu%E3%81%AE%E5%A0%B4%E5%90%88)
     - [anaconda install(mac/ubuntu 共通)](#anaconda-installmacubuntu-%E5%85%B1%E9%80%9A)
         - [install](#install)
@@ -29,7 +29,7 @@ pythonは2.7を使用.
 
 ## pyenv install
 
-### pyenv install - macの場合(ubuntuの場合、別項目)
+### pyenv install - macの場合
 
 homebrew install
 
@@ -41,7 +41,7 @@ http://brew.sh/index_ja.html
 ```
 
 
-pythonのversion管理ツール(anacondaあれば、pyenv-virtualenvはいらないかも)
+pythonのversion管理ツール
 
 ```
 $ brew install pyenv
@@ -62,8 +62,11 @@ eval "$(pyenv virtualenv-init -)"
 ### pyenv install - ubuntuの場合
 
 [reference]  
-http://qiita.com/y__sama/items/5b62d31cb7e6ed50f02c
+- http://qiita.com/y__sama/items/5b62d31cb7e6ed50f02c
+- http://qiita.com/akito1986/items/be5dcd1a502aaf22010b
 
+
+pyenv
 ```
 $ git clone https://github.com/yyuu/pyenv.git ~/.pyenv
 $ echo 'export PYENV_ROOT="$HOME/.pyenv"' >> ~/.bashrc
@@ -72,6 +75,12 @@ $ echo 'eval "$(pyenv init -)"' >> ~/.bashrc
 $ source ~/.bashrc
 ```
 
+pyenv-virtualenv
+```
+$ cd ~/.pyenv/plugins/
+$ sudo git clone git://github.com/yyuu/pyenv-virtualenv.git
+$ echo 'eval "$(pyenv virtualenv-init -)"' >> ~/.bashrc
+```
 
 ## anaconda install(mac/ubuntu 共通)
 
