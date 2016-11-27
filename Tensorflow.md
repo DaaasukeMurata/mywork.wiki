@@ -3,10 +3,11 @@
 - [python 環境](#python-%E7%92%B0%E5%A2%83)
     - [pyenv install](#pyenv-install)
         - [pyenv install - macの場合(ubuntuの場合、別項目)](#pyenv-install---mac%E3%81%AE%E5%A0%B4%E5%90%88ubuntu%E3%81%AE%E5%A0%B4%E5%90%88%E5%88%A5%E9%A0%85%E7%9B%AE)
-            - [homebrew install](#homebrew-install)
         - [pyenv install - ubuntuの場合](#pyenv-install---ubuntu%E3%81%AE%E5%A0%B4%E5%90%88)
     - [anaconda install(mac/ubuntu 共通)](#anaconda-installmacubuntu-%E5%85%B1%E9%80%9A)
-    - [実行環境の変更](#%E5%AE%9F%E8%A1%8C%E7%92%B0%E5%A2%83%E3%81%AE%E5%A4%89%E6%9B%B4)
+        - [install](#install)
+        - [実行環境の変更](#%E5%AE%9F%E8%A1%8C%E7%92%B0%E5%A2%83%E3%81%AE%E5%A4%89%E6%9B%B4)
+        - [update](#update)
 - [Tensorflow](#tensorflow)
     - [install](#install)
         - [conda environment作成](#conda-environment%E4%BD%9C%E6%88%90)
@@ -30,7 +31,7 @@ pythonは2.7を使用.
 
 ### pyenv install - macの場合(ubuntuの場合、別項目)
 
-#### homebrew install
+homebrew install
 
 http://brew.sh/index_ja.html
 のHPにある、install cmd実行
@@ -74,6 +75,8 @@ $ source ~/.bashrc
 
 ## anaconda install(mac/ubuntu 共通)
 
+### install
+
 [reference]  
 http://qiita.com/oct_itmt/items/2d066801a7464a676994
 
@@ -89,17 +92,12 @@ python2系の場合
 ```
 $ pyenv install anaconda2-4.1.1
 # 時間がかかります。待ちましょう。
+
+# source activateが、pyenvtと競合するので明記
+$ echo 'export PATH="$PYENV_ROOT/versions/anaconda2-4.1.1/bin/:$PATH"' >> ~/.bashrc
 ```
 
-package update
-```
-$ conda update python
-$ conda update conda
-$ conda update --all
-```
-
-
-## 実行環境の変更
+### 実行環境の変更
 ```
 $ pyenv versions
 ```
@@ -108,6 +106,14 @@ systemは、mac or ubuntu標準で入っているpython(2.7).
 anacondaに切り替えたいときは、
 ```
 $ pyenv global anaconda2-4.1.1
+```
+
+### update
+package update
+```
+$ conda update conda
+$ conda update python
+$ conda update --all
 ```
 
 
