@@ -1,6 +1,6 @@
 <!-- TOC depthFrom:1 depthTo:6 insertAnchor:false orderedList:false updateOnSave:true withLinks:true -->
 
-- [TensorFlow install ROSと一緒に使うため](#tensorflow-install-ros%E3%81%A8%E4%B8%80%E7%B7%92%E3%81%AB%E4%BD%BF%E3%81%86%E3%81%9F%E3%82%81)
+- [ROSと一緒に使用するための、TensorFlow install](#ros%E3%81%A8%E4%B8%80%E7%B7%92%E3%81%AB%E4%BD%BF%E7%94%A8%E3%81%99%E3%82%8B%E3%81%9F%E3%82%81%E3%81%AEtensorflow-install)
 - [以下、ROSと一緒に使わない場合](#%E4%BB%A5%E4%B8%8Bros%E3%81%A8%E4%B8%80%E7%B7%92%E3%81%AB%E4%BD%BF%E3%82%8F%E3%81%AA%E3%81%84%E5%A0%B4%E5%90%88)
 - [python 環境](#python-%E7%92%B0%E5%A2%83)
     - [pyenv install](#pyenv-install)
@@ -23,7 +23,7 @@
 <!-- /TOC -->
 
 
-# TensorFlow install ROSと一緒に使うため
+# ROSと一緒に使用するための、TensorFlow install 
 
 rosと一緒に使用するため、結局systemにinstall
 
