@@ -1,5 +1,7 @@
 <!-- TOC depthFrom:1 depthTo:6 insertAnchor:false orderedList:false updateOnSave:true withLinks:true -->
 
+- [TensorFlow install ROSと一緒に使うため](#tensorflow-install-ros%E3%81%A8%E4%B8%80%E7%B7%92%E3%81%AB%E4%BD%BF%E3%81%86%E3%81%9F%E3%82%81)
+- [以下、ROSと一緒に使わない場合](#%E4%BB%A5%E4%B8%8Bros%E3%81%A8%E4%B8%80%E7%B7%92%E3%81%AB%E4%BD%BF%E3%82%8F%E3%81%AA%E3%81%84%E5%A0%B4%E5%90%88)
 - [python 環境](#python-%E7%92%B0%E5%A2%83)
     - [pyenv install](#pyenv-install)
         - [pyenv install - macの場合](#pyenv-install---mac%E3%81%AE%E5%A0%B4%E5%90%88)
@@ -20,6 +22,23 @@
 
 <!-- /TOC -->
 
+
+# TensorFlow install ROSと一緒に使うため
+
+rosと一緒に使用するため、結局systemにinstall
+
+```
+# Ubuntu/Linux 64-bit
+$ sudo apt-get install python-pip python-dev
+
+# Ubuntu/Linux 64-bit, CPU only, Python 2.7
+$ export TF_BINARY_URL=https://storage.googleapis.com/tensorflow/linux/cpu/tensorflow-0.11.0-cp27-none-linux_x86_64.whl
+
+# Python 2
+$ sudo pip install --upgrade $TF_BINARY_URL
+```
+
+# 以下、ROSと一緒に使わない場合
 
 pyenv + anacondaの環境で、condaを使ってtensorflowの環境作成  
 pythonは2.7を使用.
