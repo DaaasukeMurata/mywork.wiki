@@ -3,7 +3,6 @@
 - [ROSと一緒に使用するための、TensorFlow install](#ros%E3%81%A8%E4%B8%80%E7%B7%92%E3%81%AB%E4%BD%BF%E7%94%A8%E3%81%99%E3%82%8B%E3%81%9F%E3%82%81%E3%81%AEtensorflow-install)
     - [PC ubuntu(x86)](#pc-ubuntux86)
     - [RaspberryPi ubuntu(ARM)](#raspberrypi-ubuntuarm)
-    - [libraries install (PC, RaspberryPi共通)](#libraries-install-pc-raspberrypi%E5%85%B1%E9%80%9A)
 - [以下、ROSと一緒に使わない場合](#%E4%BB%A5%E4%B8%8Bros%E3%81%A8%E4%B8%80%E7%B7%92%E3%81%AB%E4%BD%BF%E3%82%8F%E3%81%AA%E3%81%84%E5%A0%B4%E5%90%88)
 - [python 環境](#python-%E7%92%B0%E5%A2%83)
     - [pyenv install](#pyenv-install)
@@ -45,6 +44,12 @@ $ export TF_BINARY_URL=https://storage.googleapis.com/tensorflow/linux/cpu/tenso
 $ sudo pip install --upgrade $TF_BINARY_URL
 ```
 
+libraries install
+```
+$ pip install matplotlib
+$ pip install pandas
+```
+
 
 ## RaspberryPi ubuntu(ARM)
 
@@ -62,13 +67,16 @@ $ wget https://github.com/samjabrahams/tensorflow-on-raspberry-pi/releases/downl
 $ sudo pip install tensorflow-0.11.0-cp27-none-linux_armv7l.whl
 ```
 
+libraries install
 
+https://hack-le.com/rpipython3/
 
-## libraries install (PC, RaspberryPi共通)
 ```
 $ pip install matplotlib
-$ pip install pandas
 ```
+
+
+
 
 
 
