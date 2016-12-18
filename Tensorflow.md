@@ -3,8 +3,9 @@
 - [ROSと一緒に使用するための、TensorFlow install](#ros%E3%81%A8%E4%B8%80%E7%B7%92%E3%81%AB%E4%BD%BF%E7%94%A8%E3%81%99%E3%82%8B%E3%81%9F%E3%82%81%E3%81%AEtensorflow-install)
     - [PC ubuntu(x86)](#pc-ubuntux86)
     - [RaspberryPi ubuntu(ARM)](#raspberrypi-ubuntuarm)
-    - [tensorflow install](#tensorflow-install)
-    - [libraries install](#libraries-install)
+    - [tensorflow build済みbinary使用する方法。](#tensorflow-build%E6%B8%88%E3%81%BFbinary%E4%BD%BF%E7%94%A8%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95)
+    - [tensorflow ソースからbuildする方法](#tensorflow-%E3%82%BD%E3%83%BC%E3%82%B9%E3%81%8B%E3%82%89build%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95)
+    - [tensorlow 以外の、python libraries install](#tensorlow-%E4%BB%A5%E5%A4%96%E3%81%AEpython-libraries-install)
 - [以下、ROSと一緒に使わない場合](#%E4%BB%A5%E4%B8%8Bros%E3%81%A8%E4%B8%80%E7%B7%92%E3%81%AB%E4%BD%BF%E3%82%8F%E3%81%AA%E3%81%84%E5%A0%B4%E5%90%88)
 - [python 環境](#python-%E7%92%B0%E5%A2%83)
     - [pyenv install](#pyenv-install)
@@ -55,20 +56,37 @@ $ pip install pandas
 
 ## RaspberryPi ubuntu(ARM)
 
-https://github.com/tensorflow/tensorflow/issues/445#issuecomment-196021885
+## tensorflow build済みbinary使用する方法。
+
+これだと、rpi2 + ubuntu14.04の環境では動かなかった。
 
 http://qiita.com/mix_dvd/items/6b38859148a988c3fe06
 
 https://github.com/samjabrahams/tensorflow-on-raspberry-pi
 
 
-## tensorflow install
+```
+# Ubuntu/Linux 64-bit
+$ sudo apt-get install python-pip python-dev
+
+# For Python 2.7
+$ wget https://github.com/samjabrahams/tensorflow-on-raspberry-pi/releases/download/v0.11.0/tensorflow-0.11.0-cp27-none-linux_armv7l.whl
+$ sudo pip install tensorflow-0.11.0-cp27-none-linux_armv7l.whl
+```
+
+
+
+
+## tensorflow ソースからbuildする方法
+
+https://github.com/samjabrahams/tensorflow-on-raspberry-pi/blob/master/GUIDE.md
 
 https://github.com/tensorflow/tensorflow/issues/445#issuecomment-196021885
 
+errorが出てうまくいかない。
+
 ```
 $ sudo apt-get update
-
 
 # 必要なtoolをinstall
 $ sudo apt-get install autoconf automake libtool maven
@@ -103,16 +121,8 @@ $ mvn package
 errorがでてうまくいかない。
 
 
-```
-# Ubuntu/Linux 64-bit
-$ sudo apt-get install python-pip python-dev
 
-# For Python 2.7
-$ wget https://github.com/samjabrahams/tensorflow-on-raspberry-pi/releases/download/v0.11.0/tensorflow-0.11.0-cp27-none-linux_armv7l.whl
-$ sudo pip install tensorflow-0.11.0-cp27-none-linux_armv7l.whl
-```
-
-## libraries install
+## tensorlow 以外の、python libraries install
 
 
 http://www.cl.cam.ac.uk/projects/raspberrypi/tutorials/robot/downloads/
