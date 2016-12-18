@@ -3,6 +3,8 @@
 - [ROSと一緒に使用するための、TensorFlow install](#ros%E3%81%A8%E4%B8%80%E7%B7%92%E3%81%AB%E4%BD%BF%E7%94%A8%E3%81%99%E3%82%8B%E3%81%9F%E3%82%81%E3%81%AEtensorflow-install)
     - [PC ubuntu(x86)](#pc-ubuntux86)
     - [RaspberryPi ubuntu(ARM)](#raspberrypi-ubuntuarm)
+    - [tensorflow install](#tensorflow-install)
+    - [libraries install](#libraries-install)
 - [以下、ROSと一緒に使わない場合](#%E4%BB%A5%E4%B8%8Bros%E3%81%A8%E4%B8%80%E7%B7%92%E3%81%AB%E4%BD%BF%E3%82%8F%E3%81%AA%E3%81%84%E5%A0%B4%E5%90%88)
 - [python 環境](#python-%E7%92%B0%E5%A2%83)
     - [pyenv install](#pyenv-install)
@@ -53,9 +55,52 @@ $ pip install pandas
 
 ## RaspberryPi ubuntu(ARM)
 
+https://github.com/tensorflow/tensorflow/issues/445#issuecomment-196021885
+
 http://qiita.com/mix_dvd/items/6b38859148a988c3fe06
 
 https://github.com/samjabrahams/tensorflow-on-raspberry-pi
+
+
+## tensorflow install
+
+https://github.com/tensorflow/tensorflow/issues/445#issuecomment-196021885
+
+```
+$ sudo apt-get update
+
+
+# 必要なtoolをinstall
+$ sudo apt-get install autoconf automake libtool maven
+
+# java JDK
+$ sudo add-apt-repository ppa:webupd8team/java
+$ sudo apt-get update
+# Select the java-7-oracle
+$ sudo update-alternatives --config java
+
+$ sudo apt-get install pkg-config zip g++ zlib1g-dev unzip
+
+# For Python 2.7
+$ sudo apt-get install python-pip python-numpy swig python-dev
+$ sudo pip install wheel
+
+
+$ sudo apt-get install gcc-4.8 g++-4.8
+$ sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-4.8 100
+$ sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-4.8 100
+
+
+# 2. Build Protobuf
+
+$ git clone https://github.com/google/protobuf.git
+$ sudo apt-get install protobuf-compiler
+$ cd protobuf/java
+$ mvn package
+
+...
+```
+errorがでてうまくいかない。
 
 
 ```
@@ -67,7 +112,8 @@ $ wget https://github.com/samjabrahams/tensorflow-on-raspberry-pi/releases/downl
 $ sudo pip install tensorflow-0.11.0-cp27-none-linux_armv7l.whl
 ```
 
-libraries install
+## libraries install
+
 
 http://www.cl.cam.ac.uk/projects/raspberrypi/tutorials/robot/downloads/
 
