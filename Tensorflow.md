@@ -56,7 +56,7 @@ $ pip install pandas
 
 ## RaspberryPi ubuntu(ARM)
 
-## tensorflow build済みbinary使用する方法。
+### tensorflow build済みbinary使用する方法。
 
 これだと、rpi2 + ubuntu14.04の環境では動かなかった。
 
@@ -77,7 +77,7 @@ $ sudo pip install tensorflow-0.11.0-cp27-none-linux_armv7l.whl
 
 
 
-## tensorflow ソースからbuildする方法
+### tensorflow ソースからbuildする方法
 
 https://github.com/samjabrahams/tensorflow-on-raspberry-pi/blob/master/GUIDE.md
 
@@ -122,7 +122,7 @@ errorがでてうまくいかない。
 
 
 
-## tensorlow 以外の、python libraries install
+### tensorlow 以外の、python libraries install
 
 
 http://www.cl.cam.ac.uk/projects/raspberrypi/tutorials/robot/downloads/
