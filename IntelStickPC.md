@@ -38,8 +38,18 @@ http://liliputing.com/2015/07/install-ubuntu-14-04-lts-on-the-2gb-intel-compute-
 
 ## ディスプレイなしで操作
 
-VNCは設定が大変なため、デスクトップ共有を使用
+
+HDMI Displayを挿していないと、画面共有が使えない。
+HDMIのダミープラグと、HDMI中継器（タイプAメス-タイプAメス）が必要。
+
+http://ascii.jp/elem/000/001/019/1019910/
+
+
+
+VNCはunityが動かない？設定が大変なため、デスクトップ共有を使用
 
 http://webnetforce.net/ubuntu-14-04でデスクトップ共有を使い、macから操作する/
+
+
 
 
