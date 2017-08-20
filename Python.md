@@ -5,6 +5,7 @@
     - [virtualenv](#virtualenv)
         - [intall](#intall)
         - [使い方](#使い方)
+- [macでpipに失敗](#macでpipに失敗)
 
 <!-- /TOC -->
 
@@ -89,4 +90,34 @@ $
 $ rmvirtualenv [環境名]
 ```
 
+
+# macでpipに失敗
+
+http://ottan.xyz/macos-sip-python-pip-5264/
+
+```sh
+
+# mac標準の/usr/bin/以下。これだとが失敗する
+$ which python
+/usr/bin/python
+
+# brewを使ってinstall
+$ brew install python
+   .
+   .
+
+# 以下のmessageが出るため、PATHを追加
+This formula installs a python2 executable to /usr/local/bin.
+If you wish to have this formula s python executable in your PATH then add
+the following to ~/.bash_profile:
+  export PATH="/usr/local/opt/python/libexec/bin:$PATH"
+
+Pip and setuptools have been installed. To update them
+  pip2 install --upgrade pip setuptools
+
+
+# /usr/local/以下を示していればOK
+$ which python
+/usr/local/opt/python/libexec/bin/python
+```
 

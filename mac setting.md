@@ -1,11 +1,25 @@
 <!-- TOC depthFrom:1 depthTo:6 insertAnchor:false orderedList:false updateOnSave:true withLinks:true -->
 
-- [ssh接続時にterminalの色変更](#ssh接続時terminal色変更)
-- [raspのsambaショートカット作成](#raspsamba作成)
-- [viに色付け](#vi色付)
-- [lsに色付け](#ls色付)
+- [.DS_Storeを作成しない](#ds_storeを作成しない)
+- [lubuntu settings](#lubuntu-settings)
+    - [wifi driver install](#wifi-driver-install)
+    - [backlightを暗くしたい](#backlightを暗くしたい)
+    - [mozc install](#mozc-install)
+- [ssh接続時にterminalの色変更](#ssh接続時にterminalの色変更)
+- [raspのsambaショートカット作成](#raspのsambaショートカット作成)
+- [viに色付け](#viに色付け)
+- [lsに色付け](#lsに色付け)
 
 <!-- /TOC -->
+
+# .DS_Storeを作成しない
+
+http://uxmilk.jp/48160
+
+```sh
+$ defaults write com.apple.desktopservices DSDontWriteNetworkStores True
+```
+
 
 # lubuntu settings
 
