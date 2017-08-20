@@ -1,0 +1,92 @@
+<!-- TOC -->
+
+- [version共存](#version共存)
+    - [pyenv, pyenv-virtualenv, virtualenv](#pyenv-pyenv-virtualenv-virtualenv)
+    - [virtualenv](#virtualenv)
+        - [intall](#intall)
+        - [使い方](#使い方)
+
+<!-- /TOC -->
+
+# version共存
+
+## pyenv, pyenv-virtualenv, virtualenv
+
+- pyenv : 複数のPython verを共存、選択できる
+
+- pyenv-virtualenv : pyenvの1機能。複数環境(libなど)を共存、選択できる
+
+- virutlenv : 上のpyenv-virutlenvとは別物。複数のPython ver, 複数環境(libなど)を共存、選択できる
+
+- venv : python3.3から導入。複数環境を共存、選択できる
+
+環境は、pyenv + pyenv-virtualenv、virtualenv、venv(python3.3以降のみ使用する場合)のどれか。
+
+
+http://qiita.com/maskedw/items/aaa2fd7abfd493cf2820
+
+http://ymotongpoo.hatenablog.com/entry/2017/01/29/002039
+
+をみると、virtualenvがスタンダードな様子。
+
+検索数で見てもvirutalenvが多い。日本では（解説記事が多いから？）pyenvの方が上位にあるが、virutalenvを使用。
+
+![img](https://raw.githubusercontent.com/DaaasukeMurata/mywk/images/python_tool_search.jpg)
+
+![img](https://raw.githubusercontent.com/DaaasukeMurata/mywk/images/python_tool_country.png)
+
+
+## virtualenv
+
+virtualenv単体でも使用できるが、workonで環境の一覧表示 & 選択が便利なため、virtualenvwrapperを使用。
+
+### intall
+
+``` sh
+$ sudo pip install virtualenv
+$ sudo pip install virtualenvwrapper
+```
+
+ログインシェルに以下追記
+``` sh
+### Virtualenvwrapper
+if [ -f /usr/local/bin/virtualenvwrapper.sh ]; then
+    export WORKON_HOME=$HOME/.virtualenvs
+    source /usr/local/bin/virtualenvwrapper.sh
+fi
+```
+
+### 使い方
+
+``` sh
+# 環境の作成
+$ mkvirtualenv --no-site-package [環境名]
+    # --system-site-packages  : systemのインストール済みモジュールを引き継ぐ
+    # --no-site-packages      : インストール済みモジュールは外して、まっさらな環境作成(default)
+
+# python3を使う場合
+$ which python3
+/usr/bin/python3
+$ virtualenv [環境名] --python=/usr/bin/python3
+
+
+# 環境一覧表示
+$ workon
+my_env1
+my_env2
+
+# 環境選択
+# 選択されている環境名がかっこ付きで表示される
+$ workon my_env1
+(my_env1)$
+
+# 環境から抜ける
+(my_env1)$ deactivate
+$
+
+
+# 環境削除
+$ rmvirtualenv [環境名]
+```
+
+
