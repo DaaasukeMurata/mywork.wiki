@@ -1,17 +1,32 @@
 <!-- TOC depthFrom:1 depthTo:6 insertAnchor:false orderedList:false updateOnSave:true withLinks:true -->
 
+- [git 空のブランチ作成](#git-空のブランチ作成)
 - [Arduino library作成](#arduino-library作成)
-	- [The Arduino libraries uses a UppercaseUppercase convention for Library names, and lowercaseUppercase naming convention for the functions.](#the-arduino-libraries-uses-a-uppercaseuppercase-convention-for-library-names-and-lowercaseuppercase-naming-convention-for-the-functions)
-	- [keywords.txt](#keywordstxt)
-	- [ライブラリ変更時](#変更時)
-	- [ライブラリのアンインストール](#)
-	- [reference:](#reference)
-- [viで矢印キーがBとかになる](#vi矢印b)
-- [sshの自動化](#ssh自動化)
+    - [The Arduino libraries uses a UppercaseUppercase convention for Library names, and lowercaseUppercase naming convention for the functions.](#the-arduino-libraries-uses-a-uppercaseuppercase-convention-for-library-names-and-lowercaseuppercase-naming-convention-for-the-functions)
+    - [keywords.txt](#keywordstxt)
+    - [ライブラリ変更時](#ライブラリ変更時)
+    - [ライブラリのアンインストール](#ライブラリのアンインストール)
+    - [reference:](#reference)
+- [viで矢印キーがBとかになる](#viで矢印キーがbとかになる)
+- [sshの自動化](#sshの自動化)
 
 <!-- /TOC -->
 
+# git 空のブランチ作成
 
+```sh
+# --orphanをつけると、masterとは独立したブランチとなる
+$ git checkout --orphan doc
+
+# checkoutしたファイルを管理対象から削除
+$ git rm --cached -r .
+$ git clean -fd
+
+# commit
+$ touch foo
+$ git add foo
+$ git commit -m 'init'     # `master`にfooというファイルを作ってコミット。
+```
 
 # Arduino library作成
 
