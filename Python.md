@@ -30,7 +30,7 @@ http://ymotongpoo.hatenablog.com/entry/2017/01/29/002039
 
 をみると、virtualenvがスタンダードな様子。
 
-検索数で見てもvirutalenvが多い。日本では（解説記事が多いから？）pyenvの方が上位にあるが、virutalenvを使用。
+検索数で見てもvirutalenvが多い。日本では（解説記事が多いから？）pyenvの方が検索数上位にあるが、virtualenvに関しての記事も十分揃っているため、virtualenvを使用。
 
 ![img](https://raw.githubusercontent.com/DaaasukeMurata/mywk/images/python_tool_search.jpg)
 
@@ -97,7 +97,7 @@ http://ottan.xyz/macos-sip-python-pip-5264/
 
 ```sh
 
-# mac標準の/usr/bin/以下。これだとが失敗する
+# mac標準の/usr/bin/以下。これだとpipが失敗する
 $ which python
 /usr/bin/python
 
