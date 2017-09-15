@@ -86,6 +86,11 @@ $ bundle exec rails new .
 $ bundle install --path=vendor/bundle
 ```
 
+Windowsの場合、Node.jsのinstallも必要だった
+
+http://qiita.com/falcon8823/items/f4dc2b5a474869dff449
+
+
 ## Railsアプリ起動
 
 ``` sh
