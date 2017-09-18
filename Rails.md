@@ -102,3 +102,50 @@ http://localhost:3000/
 
 ![img](https://raw.githubusercontent.com/DaaasukeMurata/mywk/images/rails_top.png)
 
+
+## UseMemo
+
+### config/routes.rbの"match"は、"get"になったみたい ver5.1
+
+```
+If you want to expose your action to both GET and POST, add `via: [:get, :post]` option.
+If you want to expose your action to GET, use `get` in the router:
+  Instead of: match "controller#action"
+  Do: get "controller#action"
+```
+
+### cloud9で、rails s をするとき
+
+```sh
+$ rails server -b $IP -p $PORT
+```
+
+previewは、Preview -> Preview Runnning Application
+
+
+### Git管理
+
+https://railstutorial.jp/chapters/beginning?version=5.1#cha-beginning
+1.4 Gitによるバージョン管理
+
+``` sh
+$ cd rails_sample_app
+$ git init
+
+# 全ファイル追加
+$ git add -A
+$ git status
+  new file:   .gitignore
+  new file:   Gemfile
+  .
+  .
+
+# remote host追加とプッシュ
+$ git remote add origin git@bitbucket.org:<username>/hello_app.git
+$ git push -u origin --all
+```
+
+
+
+
+
