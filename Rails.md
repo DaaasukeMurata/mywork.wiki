@@ -1,3 +1,21 @@
+<!-- TOC -->
+
+- [Ruby環境](#ruby環境)
+    - [rbenv install](#rbenv-install)
+    - [ruby install](#ruby-install)
+    - [bundler install](#bundler-install)
+    - [My SQL install](#my-sql-install)
+- [Rails](#rails)
+    - [Rails環境作成](#rails環境作成)
+    - [Railsアプリ起動](#railsアプリ起動)
+- [UseMemo](#usememo)
+    - [config/routes.rbの"match"は、"get"になったみたい ver5.1](#configroutesrbのmatchはgetになったみたい-ver51)
+    - [cloud9で、rails s をするとき](#cloud9でrails-s-をするとき)
+    - [Git管理](#git管理)
+    - [HEROKUにデプロイする時](#herokuにデプロイする時)
+
+<!-- /TOC -->
+
 # Ruby環境
 
 ## rbenv install
@@ -103,9 +121,9 @@ http://localhost:3000/
 ![img](https://raw.githubusercontent.com/DaaasukeMurata/mywk/images/rails_top.png)
 
 
-## UseMemo
+# UseMemo
 
-### config/routes.rbの"match"は、"get"になったみたい ver5.1
+## config/routes.rbの"match"は、"get"になったみたい ver5.1
 
 ```
 If you want to expose your action to both GET and POST, add `via: [:get, :post]` option.
@@ -114,7 +132,7 @@ If you want to expose your action to GET, use `get` in the router:
   Do: get "controller#action"
 ```
 
-### cloud9で、rails s をするとき
+## cloud9で、rails s をするとき
 
 ```sh
 $ rails server -b $IP -p $PORT
@@ -123,7 +141,7 @@ $ rails server -b $IP -p $PORT
 previewは、Preview -> Preview Runnning Application
 
 
-### Git管理
+## Git管理
 
 https://railstutorial.jp/chapters/beginning?version=5.1#cha-beginning
 1.4 Gitによるバージョン管理
@@ -144,6 +162,48 @@ $ git status
 $ git remote add origin git@bitbucket.org:<username>/hello_app.git
 $ git push -u origin --all
 ```
+
+## HEROKUにデプロイする時
+
+
+- HEROKUは、sqliteが使えない。代わりに、postgresqlを使う
+
+https://devcenter.heroku.com/articles/sqlite3
+
+- "pg"というpackageが、必要
+
+production環境（HEROKUの環境）で、それらを行うよう、Gemfileと、config/database.ymlを編集
+
+
+[Gemfile]
+
+```Gemfile
+group :development, :test do
+  gem 'sqlite3', '1.3.13'
+  gem 'byebug',  '9.0.6', platform: :mri
+end
+
+group :production do
+  gem 'pg', '0.20.0'
+end
+```
+
+[config/database.yml]
+
+```yml
+# production:
+#   <<: *default
+#   database: db/production.sqlite3
+
+production:
+  adapter: postgresql
+  database: my_database_production
+  pool: 5
+  timeout: 5000
+```
+
+
+
 
 
 
