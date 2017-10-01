@@ -29,7 +29,6 @@ dbaeumer.vscode-eslint
 
 ## eslint install
 
-
 ```sh
 mac-air:~$ tsd --version
 >> tsd 0.6.5
@@ -37,3 +36,38 @@ mac-air:~$ tsd --version
 mac-air:~$ eslint -v
 v4.8.0
 ```
+
+## typings install
+
+tsdは非推奨になったらしく、typingsに置き換わるらしい。
+
+https://qiita.com/literalice/items/d83249a5646abcb0bec6
+
+
+```sh
+$ npm install -g typings
+
+$ typings -v
+2.1.1
+```
+
+## typings実行
+
+作成するprojectの中に入って、
+
+```sh
+# typings.jsonの作成
+mac-air:javascript$ typings init
+
+mac-air:javascript$ typings install dt~node --global
+```
+
+## npmのpath設定
+
+npmがinstallされていないと警告が出るため、下記設定。（pathはnpmの場所）
+
+```
+    // 型定義の自動取得に使用される実行可能ファイルへのパスを指定します。TypeScript 2.3.4 以上が必要です。
+    "typescript.npm": "/Users/murata/.nodebrew/current/bin/npm"
+```
+
