@@ -1,21 +1,44 @@
 <!-- TOC depthFrom:1 depthTo:6 insertAnchor:false orderedList:false updateOnSave:true withLinks:true -->
 
-- [Python 環境](#python-%E7%92%B0%E5%A2%83)
+- [言語毎に、インデントのサイズを規定する](#言語毎にインデントのサイズを規定する)
+- [Python 環境](#python-環境)
     - [Python Extention install](#python-extention-install)
-    - [pylintの無効化](#pylint%E3%81%AE%E7%84%A1%E5%8A%B9%E5%8C%96)
+    - [pylintの無効化](#pylintの無効化)
     - [code foramat](#code-foramat)
         - [autopep8 install](#autopep8-install)
-        - [formatterの指定(defaultで設定済み)](#formatter%E3%81%AE%E6%8C%87%E5%AE%9Adefault%E3%81%A7%E8%A8%AD%E5%AE%9A%E6%B8%88%E3%81%BF)
-        - [code format実行方法](#code-format%E5%AE%9F%E8%A1%8C%E6%96%B9%E6%B3%95)
-- [virtual box で黒画面になる](#virtual-box-%E3%81%A7%E9%BB%92%E7%94%BB%E9%9D%A2%E3%81%AB%E3%81%AA%E3%82%8B)
-- [複数PCで設定同期、SettingSync](#%E8%A4%87%E6%95%B0pc%E3%81%A7%E8%A8%AD%E5%AE%9A%E5%90%8C%E6%9C%9Fsettingsync)
-    - [初回環境設定](#%E5%88%9D%E5%9B%9E%E7%92%B0%E5%A2%83%E8%A8%AD%E5%AE%9A)
-- [設定Upload & Download](#%E8%A8%AD%E5%AE%9Aupload--download)
+        - [formatterの指定(defaultで設定済み)](#formatterの指定defaultで設定済み)
+        - [code format実行方法](#code-format実行方法)
+- [virtual box で黒画面になる](#virtual-box-で黒画面になる)
+- [複数PCで設定同期、SettingSync](#複数pcで設定同期settingsync)
+    - [初回環境設定](#初回環境設定)
+- [設定Upload & Download](#設定upload--download)
 - [markdown preview](#markdown-preview)
-- [markdown index 自動生成](#markdown-index-%E8%87%AA%E5%8B%95%E7%94%9F%E6%88%90)
-- [plugin install方法](#plugin-install%E6%96%B9%E6%B3%95)
+- [markdown index 自動生成](#markdown-index-自動生成)
+- [plugin install方法](#plugin-install方法)
 
 <!-- /TOC -->
+
+# 言語毎に、インデントのサイズを規定する
+
+https://ja.stackoverflow.com/questions/34014/visual-studio-codeで言語ごとにインデントの設定をしたい
+
+settings.json
+
+```json
+    // 言語限定
+    "[ruby]": {
+        // 1 つのタブに相当するスペースの数。`editor.detectIndentation` がオンの場合、この設定はファイル コンテンツに基づいて上書きされます。
+        "editor.tabSize": 2
+    },
+    "[html]": {
+        // 1 つのタブに相当するスペースの数。`editor.detectIndentation` がオンの場合、この設定はファイル コンテンツに基づいて上書きされます。
+        "editor.tabSize": 2
+    },
+    "[javascript]": {
+        // 1 つのタブに相当するスペースの数。`editor.detectIndentation` がオンの場合、この設定はファイル コンテンツに基づいて上書きされます。
+        "editor.tabSize": 2
+    },
+```
 
 # Python 環境
 
