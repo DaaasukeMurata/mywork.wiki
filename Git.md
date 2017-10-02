@@ -17,6 +17,21 @@ Initialized empty Git repository in ~/workspace/
 
 # file追加
 $ git add -A
+
+# commit
+$ git commit -m "Initialize repository"
+```
+
+## remote repository追加
+
+```sh
+# originとして、remote repository追加
+$ git remote add origin git@github.com:DaaasukeMurata/xxxxxx.git
+$ git remote -v
+origin	git@github.com:DaaasukeMurata/xxxxxx.git (fetch)
+origin	git@github.com:DaaasukeMurata/xxxxxx.git (push)
+
+$ git push -u origin --all
 ```
 
 ## branch
