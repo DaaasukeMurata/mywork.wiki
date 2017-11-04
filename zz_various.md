@@ -1,6 +1,5 @@
 <!-- TOC depthFrom:1 depthTo:6 insertAnchor:false orderedList:false updateOnSave:true withLinks:true -->
 
-- [PlantUMLでのレイアウト指定](#plantumlでのレイアウト指定)
 - [git 空のブランチ作成](#git-空のブランチ作成)
 - [Arduino library作成](#arduino-library作成)
     - [The Arduino libraries uses a UppercaseUppercase convention for Library names, and lowercaseUppercase naming convention for the functions.](#the-arduino-libraries-uses-a-uppercaseuppercase-convention-for-library-names-and-lowercaseuppercase-naming-convention-for-the-functions)
@@ -13,17 +12,6 @@
 
 <!-- /TOC -->
 
-# PlantUMLでのレイアウト指定
-
-http://plantuml.com
-
-矢印の間に、right, left, up, downを記載することで指定可
-
-"<-left-" は、 "<-l-"と省略も可
-
-```wsd
-Class1 <-left- Class2
-```
 
 # git 空のブランチ作成
 
