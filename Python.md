@@ -1,5 +1,6 @@
 <!-- TOC -->
 
+- [macで、matplotlibを動かす](#macでmatplotlibを動かす)
 - [version共存](#version共存)
     - [pyenv, pyenv-virtualenv, virtualenv](#pyenv-pyenv-virtualenv-virtualenv)
     - [virtualenv](#virtualenv)
@@ -8,6 +9,10 @@
 - [macでpipに失敗](#macでpipに失敗)
 
 <!-- /TOC -->
+
+# macで、matplotlibを動かす
+
+https://qiita.com/itoru257/items/c52cab383eaae4a242d4
 
 # version共存
 
