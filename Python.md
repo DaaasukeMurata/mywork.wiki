@@ -71,9 +71,11 @@ $ mkvirtualenv --no-site-package [環境名]
     # --no-site-packages      : インストール済みモジュールは外して、まっさらな環境作成(default)
 
 # python3を使う場合
+$ python3 -V
+Python 3.5.4
 $ which python3
-/usr/bin/python3
-$ virtualenv [環境名] --python=/usr/bin/python3
+/Library/Frameworks/Python.framework/Versions/3.5/bin/python3
+$ virtualenv [環境名] --python=/Library/Frameworks/Python.framework/Versions/3.5/bin/python3
 
 
 # 環境一覧表示
