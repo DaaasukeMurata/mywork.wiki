@@ -1,6 +1,8 @@
 <!-- TOC depthFrom:1 depthTo:6 insertAnchor:false orderedList:false updateOnSave:true withLinks:true -->
 
-- [The TensorFlow library wasn't compiled to use SSE instructions, but these are available on your machine and could speed up CPU computationsって出る](#the-tensorflow-library-wasnt-compiled-to-use-sse-instructions-but-these-are-available-on-your-machine-and-could-speed-up-cpu-computationsって出る)
+- [source build](#source-build)
+    - [how to](#how-to)
+    - [効果](#効果)
 - [ROSと一緒に使用するための、TensorFlow install](#rosと一緒に使用するためのtensorflow-install)
     - [PC ubuntu(x86)](#pc-ubuntux86)
     - [RaspberryPi ubuntu(ARM)](#raspberrypi-ubuntuarm)
@@ -28,7 +30,11 @@
 
 <!-- /TOC -->
 
-# The TensorFlow library wasn't compiled to use SSE instructions, but these are available on your machine and could speed up CPU computationsって出る
+# source build
+
+``` sh
+tensorflow/core/platform/cpu_feature_guard.cc:137] Your CPU supports instructions that this TensorFlow binary was not compiled to use: SSE4.1 SSE4.2 AVX AVX2 FMA
+```
 
 配布されているtensorflowのbinaryは、様々なCPUで動作するために作成されている。
 使用するマシンで、ソースからコンパイルすると早くなるとの警告みたい。
@@ -39,7 +45,18 @@
 export TF_CPP_MIN_LOG_LEVEL=2
 ```
 
+## how to
 
+http://blog.amedama.jp/entry/2017/03/08/223308
+
+https://www.tensorflow.org/install/install_sources
+
+## 効果
+
+mnistの学習
+
+- source build前：280sec
+- source build後：170sec
 
 
 # ROSと一緒に使用するための、TensorFlow install 
