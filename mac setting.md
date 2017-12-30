@@ -1,5 +1,6 @@
 <!-- TOC depthFrom:1 depthTo:6 insertAnchor:false orderedList:false updateOnSave:true withLinks:true -->
 
+- [terminalの色設定](#terminalの色設定)
 - [.DS_Storeを作成しない](#ds_storeを作成しない)
 - [lubuntu settings](#lubuntu-settings)
     - [wifi driver install](#wifi-driver-install)
@@ -11,6 +12,12 @@
 - [lsに色付け](#lsに色付け)
 
 <!-- /TOC -->
+
+# terminalの色設定
+
+https://qiita.com/kinchiki/items/57e9391128d07819c321
+
+icebergがよい感じ。
 
 # .DS_Storeを作成しない
 
