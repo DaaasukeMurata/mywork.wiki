@@ -1,49 +1,45 @@
 
 <!-- TOC -->
 
+- [GitHubで、画像用に空のbranch作成](#githubで画像用に空のbranch作成)
+- [branchの通常の使い方](#branchの通常の使い方)
+- [remote repository追加](#remote-repository追加)
 - [環境設定](#環境設定)
 - [初期化](#初期化)
-- [remote repository追加](#remote-repository追加)
-- [branch](#branch)
 
 <!-- /TOC -->
 
-## 環境設定
+## GitHubで、画像用に空のbranch作成
 
 ```sh
-$ git config --global user.name "Daisuke Murata"
-$ git config --global user.email daaaaaa.suke@gmail.com
+# ファイルを削除するので、作業とは別場所に再取得
+$ git clone git@github.com:DaaasukeMurata/play_w_googlehome.git
+$ cd play_w_googlehome
+
+# --orphanをつけると、親無しの空のbranchとなる
+$ git checkout --orphan images
+
+# git管理、管理外のファイル全削除（.gitだけ残る）
+$ git rm -rf .
+$ git clean -fdx
+
+# dummyファイル作成し、commit & push
+$ echo dummy > dummy_file
+$ git add dummy_file
+$ git commit -m "create images branch"
+[images (root-commit) 8afb4c5] create image branch
+ 1 file changed, 1 insertion(+)
+ create mode 100644 dummy_file
+
+$ git push origin images
 ```
 
-## 初期化
+branch作成後は、GitHubのHPで画像追加を行ったほうがやりやすい。
 
-```sh
-$ cd workspace
 
-# repo作成
-$ git init
-Initialized empty Git repository in ~/workspace/
 
-# file追加
-$ git add -A
 
-# commit
-$ git commit -m "Initialize repository"
-```
-
-## remote repository追加
-
-```sh
-# originとして、remote repository追加
-$ git remote add origin git@github.com:DaaasukeMurata/xxxxxx.git
-$ git remote -v
-origin	git@github.com:DaaasukeMurata/xxxxxx.git (fetch)
-origin	git@github.com:DaaasukeMurata/xxxxxx.git (push)
-
-$ git push -u origin --all
-```
-
-## branch
+## branchの通常の使い方
 
 ```sh
 # branch作成
@@ -77,3 +73,39 @@ $ git branch -d modify-README
 Deleted branch modify-README (was 9dc4f64).
 ```
 
+
+## remote repository追加
+
+```sh
+# originとして、remote repository追加
+$ git remote add origin git@github.com:DaaasukeMurata/xxxxxx.git
+$ git remote -v
+origin	git@github.com:DaaasukeMurata/xxxxxx.git (fetch)
+origin	git@github.com:DaaasukeMurata/xxxxxx.git (push)
+
+$ git push -u origin --all
+```
+
+
+## 環境設定
+
+```sh
+$ git config --global user.name "Daisuke Murata"
+$ git config --global user.email daaaaaa.suke@gmail.com
+```
+
+## 初期化
+
+```sh
+$ cd workspace
+
+# repo作成
+$ git init
+Initialized empty Git repository in ~/workspace/
+
+# file追加
+$ git add -A
+
+# commit
+$ git commit -m "Initialize repository"
+```
