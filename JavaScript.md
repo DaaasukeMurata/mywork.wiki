@@ -3,7 +3,7 @@
 
 - [初回設定](#初回設定)
     - [macにnode.js install](#macにnodejs-install)
-    - [拡張機能 ESLintのinstall](#拡張機能-eslintのinstall)
+    - [VS Code拡張機能 ESLintのinstall](#vs-code拡張機能-eslintのinstall)
     - [tsd install](#tsd-install)
     - [eslint install](#eslint-install)
     - [typings install](#typings-install)
@@ -37,14 +37,15 @@ mac-air:~$ npm -v
 5.3.0
 ```
 
-## 拡張機能 ESLintのinstall
+## VS Code拡張機能 ESLintのinstall
 
-VSCodeの拡張機能から、install
+VS Codeの拡張機能から、install
 
 dbaeumer.vscode-eslint
 
 ## tsd install
 
+型定義を管理するツール。
 typingsに置き換わったため、不要。
 
 ## eslint install
@@ -59,6 +60,7 @@ v4.8.0
 ## typings install
 
 tsdは非推奨になったらしく、typingsに置き換わるらしい。
+型定義を管理するツール。
 
 https://qiita.com/literalice/items/d83249a5646abcb0bec6
 
