@@ -75,7 +75,7 @@ $ python3 -V
 Python 3.5.4
 $ which python3
 /Library/Frameworks/Python.framework/Versions/3.5/bin/python3
-$ virtualenv [環境名] --python=/Library/Frameworks/Python.framework/Versions/3.5/bin/python3
+$ mkvirtualenv [環境名] --python=/Library/Frameworks/Python.framework/Versions/3.5/bin/python3
 
 
 # 環境一覧表示
