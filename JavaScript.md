@@ -107,6 +107,8 @@ mac-air:javascript$ typings init
 
 ## eslint設定
 
+eslintrc.jsonっファイルが作成される。
+
 ```sh
 mac-air:mindsweeper_es2015$ eslint --init
 ? How would you like to configure ESLint? Answer questions about your style
@@ -121,11 +123,10 @@ mac-air:mindsweeper_es2015$ eslint --init
 ? Do you require semicolons? Yes
 ? What format do you want your config file to be in? JSON
 Successfully created .eslintrc.json file in /Users/murata/work/javascript/mindsweeper_es2015
-mac-air:mindsweeper_es2015$ ll
 ```
 
-- インデントが4じゃないと怒られるため、「.eslintrc.json」のindentを2に変更。
-- webpackでbundleしたjsファイルでerrとなるため、消してしまっても良いかも。
+インデントが4じゃないと怒られるため、「.eslintrc.json」のindentを2に変更。
+webpackでbundleしたjsファイルでerrとなるため、消してしまっても良いかも。
 
 ```json
     "rules": {
@@ -133,6 +134,13 @@ mac-air:mindsweeper_es2015$ ll
             "error",
             2
         ],
+```
+
+"unexpected console statement"と、consoleに対してエラーが出るので`no-console`をoffで上書き
+
+```json
+    "rules": {
+        "no-console" : "off",
 ```
 
 文字列がダブルクオーテーションで無いとerrとなるため、quotesのルール削除。
