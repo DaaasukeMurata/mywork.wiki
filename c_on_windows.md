@@ -1,3 +1,6 @@
+
+[reference]
+
 https://www.off-soft.net/ja/software/develop2/vscode-cpp-develop-mingw.html
 
 # 使用環境
