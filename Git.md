@@ -91,7 +91,7 @@ $ git push -u origin --all
 
 ```sh
 $ git config --global user.name "Daisuke Murata"
-$ git config --global user.email daaaaaa.suke@gmail.com
+$ git config --global user.email daaaaaasuke@gmail.com
 ```
 
 ## 初期化
