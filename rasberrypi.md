@@ -3,20 +3,26 @@
 - [ubuntu 14.04](#ubuntu-1404)
     - [reference:](#reference)
     - [ubuntu 14.04 install](#ubuntu-1404-install)
-- [環境設定](#環境設定)
+- [環境設定](#%E7%92%B0%E5%A2%83%E8%A8%AD%E5%AE%9A)
     - [apt-get](#apt-get)
-    - [領域増加](#領域増加)
-    - [wifi用ソフト追加](#wifi用追加)
+    - [領域増加](#%E9%A0%98%E5%9F%9F%E5%A2%97%E5%8A%A0)
+    - [wifi用ソフト追加](#wifi%E7%94%A8%E3%82%BD%E3%83%95%E3%83%88%E8%BF%BD%E5%8A%A0)
     - [desktop install](#desktop-install)
     - [SSH](#ssh)
     - [avahi daemon](#avahi-daemon)
     - [vnc server](#vnc-server)
-    - [CUI起動](#cui起動)
+    - [CUI起動](#cui%E8%B5%B7%E5%8B%95)
 - [ROS](#ros)
     - [reference](#reference)
 - [ros indigo install](#ros-indigo-install)
-    - [準備](#準備)
-    - [環境設定](#環境設定)
+    - [準備](#%E6%BA%96%E5%82%99)
+    - [環境設定](#%E7%92%B0%E5%A2%83%E8%A8%AD%E5%AE%9A)
+- [vimの設定](#vim%E3%81%AE%E8%A8%AD%E5%AE%9A)
+    - [vimインストール](#vim%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB)
+    - [color変更](#color%E5%A4%89%E6%9B%B4)
+    - [.vimrc変更点](#vimrc%E5%A4%89%E6%9B%B4%E7%82%B9)
+- [lsのエイリアス設定](#ls%E3%81%AE%E3%82%A8%E3%82%A4%E3%83%AA%E3%82%A2%E3%82%B9%E8%A8%AD%E5%AE%9A)
+- [ソフトupdate](#%E3%82%BD%E3%83%95%E3%83%88update)
 
 <!-- /TOC -->
 
@@ -257,6 +263,63 @@ export ROS_MASTER_URI=http://oftec-daisuke.local:11311
 export ROS_HOSTNAME="rpi2-daisuke.local"
 ```
 
+# vimの設定
+
+## vimインストール
+
+    sudo apt-get install vim
+
+.vimrc作成
+
+    $ cp /usr/share/vim/vimrc ~/.vimrc
+
+
+## color変更
+
+molokai.vimの取得
+
+    $ git clone https://github.com/tomasr/molokai
+    $ mv molokai/colors/molokai.vim ~/.vim/colors/
+
+
+・set nocompatible設定
+・color themeをmolokaiに変更
+
+## .vimrc変更点
+
+[~/.vimrc]
+
+    pi@raspberrypi:~ $ diff /usr/share/vim/vimrc ~/.vimrc
+    15c15,16
+    < "set compatible
+    ---
+    > set nocompatible
+    > 
+    19c20,22
+    < "syntax on
+    ---
+    > syntax on
+    > colorscheme molokai
+    > set t_Co=256
+
+
+
+# lsのエイリアス設定
+
+~/.bash_aliases作成
+
+[.bash_aliases]
+
+    alias la='ls -a'
+    alias ll='ls -la'
+    alias l='ls'
+    # export LSCOLORS=gxfxcxdxbxegedabagacad
+
+# ソフトupdate
+
+    sudo apt-get update
+    sudo apt-get upgrade
+    sudo rip-update
 
 
 

@@ -1,33 +1,17 @@
 <!-- TOC depthFrom:1 depthTo:6 insertAnchor:false orderedList:false updateOnSave:true withLinks:true -->
 
-- [git 空のブランチ作成](#git-空のブランチ作成)
-- [Arduino library作成](#arduino-library作成)
+- [Arduino library作成](#arduino-library%E4%BD%9C%E6%88%90)
     - [The Arduino libraries uses a UppercaseUppercase convention for Library names, and lowercaseUppercase naming convention for the functions.](#the-arduino-libraries-uses-a-uppercaseuppercase-convention-for-library-names-and-lowercaseuppercase-naming-convention-for-the-functions)
     - [keywords.txt](#keywordstxt)
-    - [ライブラリ変更時](#ライブラリ変更時)
-    - [ライブラリのアンインストール](#ライブラリのアンインストール)
+    - [ライブラリ変更時](#%E3%83%A9%E3%82%A4%E3%83%96%E3%83%A9%E3%83%AA%E5%A4%89%E6%9B%B4%E6%99%82)
+    - [ライブラリのアンインストール](#%E3%83%A9%E3%82%A4%E3%83%96%E3%83%A9%E3%83%AA%E3%81%AE%E3%82%A2%E3%83%B3%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB)
     - [reference:](#reference)
-- [viで矢印キーがBとかになる](#viで矢印キーがbとかになる)
-- [sshの自動化](#sshの自動化)
+- [viで矢印キーがBとかになる](#vi%E3%81%A7%E7%9F%A2%E5%8D%B0%E3%82%AD%E3%83%BC%E3%81%8Cb%E3%81%A8%E3%81%8B%E3%81%AB%E3%81%AA%E3%82%8B)
+- [sshの自動化](#ssh%E3%81%AE%E8%87%AA%E5%8B%95%E5%8C%96)
 
 <!-- /TOC -->
 
 
-# git 空のブランチ作成
-
-```sh
-# --orphanをつけると、masterとは独立したブランチとなる
-$ git checkout --orphan doc
-
-# checkoutしたファイルを管理対象から削除
-$ git rm --cached -r .
-$ git clean -fd
-
-# commit
-$ touch foo
-$ git add foo
-$ git commit -m 'init'     # `master`にfooというファイルを作ってコミット。
-```
 
 # Arduino library作成
 
