@@ -27,7 +27,8 @@
 
 ## macにnode.js install
 
-https://qiita.com/non0311/items/664cf74d9ff4bad9cf46#_reference-5a130893265071bb7d37
+- [ref] Macでnode.jsをインストール、npmコマンドも使用可にする【2017.8月最新版】  
+<https://qiita.com/non0311/items/664cf74d9ff4bad9cf46#_reference-5a130893265071bb7d37>
 
 nodebrew(node.jsのver管理)を使ってinstall
 
@@ -66,7 +67,8 @@ v4.8.0
 tsdは非推奨になったらしく、typingsに置き換わるらしい。
 型定義を管理するツール。
 
-https://qiita.com/literalice/items/d83249a5646abcb0bec6
+- [ref] TypeScriptの型定義管理ツールTypingsについて  
+<https://qiita.com/literalice/items/d83249a5646abcb0bec6>
 
 
 ```sh
@@ -78,7 +80,8 @@ $ typings -v
 
 ## VSCodeの設定
 
-https://qiita.com/rubytomato@github/items/064e8085d8e25d461fbd
+- [ref] Visual Studio CodeでJavascriptの開発環境を構築する  
+<https://qiita.com/rubytomato@github/items/064e8085d8e25d461fbd>
 
 ### VSCode npmのpath設定
 
@@ -164,8 +167,11 @@ ES2015では、class, export / importなど便利な機能が用意された。
 しかし、ブラウザが新仕様に準拠していないため、そのまま実行出来ない。（2017/10/7, chromeでもimportでerrが出る）
 
 そのため、
+
 - トランスパイル（ES2015のコードを、ES5のコードに変換）
+
 - バンドル（複数のjsファイルを、1つのjsにまとめる）
+
 を実行する必要がある。
 
 ## Babel（トランスパイラ）

@@ -1,6 +1,21 @@
+- [使用環境](#%E4%BD%BF%E7%94%A8%E7%92%B0%E5%A2%83)
+- [環境設定](#%E7%92%B0%E5%A2%83%E8%A8%AD%E5%AE%9A)
+    - [C compiler, CMake](#c-compiler-cmake)
+        - [install MSYS2](#install-msys2)
+        - [setting MSYS2（32bitの場合）](#setting-msys232bit%E3%81%AE%E5%A0%B4%E5%90%88)
+        - [install MinGW(C compiler) and CMake on MSYS2](#install-mingwc-compiler-and-cmake-on-msys2)
+    - [install VS Code](#install-vs-code)
+        - [install C/C++ Extention](#install-cc-extention)
+    - [setting VS Code](#setting-vs-code)
+        - [create c_cpp_properties.json file](#create-ccpppropertiesjson-file)
+        - [check include path of gcc](#check-include-path-of-gcc)
+        - [update c_cpp_properties.json](#update-ccpppropertiesjson)
+- [実行](#%E5%AE%9F%E8%A1%8C)
+    - [compile & run](#compile--run)
+    - [Debug](#debug)
+    - [make, タスクランナー](#make-%E3%82%BF%E3%82%B9%E3%82%AF%E3%83%A9%E3%83%B3%E3%83%8A%E3%83%BC)
 
-[reference]
-
+[ref] VSCodeでC/C++開発環境を整えてみる(MinGW(gcc)編)  
 https://www.off-soft.net/ja/software/develop2/vscode-cpp-develop-mingw.html
 
 # 使用環境

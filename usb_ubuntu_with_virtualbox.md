@@ -1,22 +1,22 @@
 
 <!-- TOC depthFrom:1 depthTo:6 insertAnchor:false orderedList:false updateOnSave:true withLinks:true -->
 
-- [ROS lubuntuをvirtual boxで起動したい](#ros-lubuntuvirtual-box起動)
-- [VirtualBox ExtensionPackのinstall](#virtualbox-extensionpackinstall)
-- [/dev/disk*を仮想ドライブに割当、起動](#devdisk仮想割当起動)
-		- [vmdk作成](#vmdk作成)
-		- [Virtual box登録](#virtual-box登録)
-	- [VirtualBox Guest Additionsのinstall](#virtualbox-guest-additionsinstall)
-	- [VirtualBox Network設定の変更](#virtualbox-network設定変更)
-	- [USB Joystickをlubuntuで使用](#usb-joysticklubuntu使用)
-	- [ROS lubuntu USBを勝手にmountしないようにする](#ros-lubuntu-usb勝手mount)
-	- [毎回実施する手順](#毎回実施手順)
-- [disk permissionの設定(調査中)](#disk-permission設定調査中)
-	- [/dev/disk2の権限変更](#devdisk2権限変更)
-	- [VirtualBoxをroot権限で実行](#virtualboxroot権限実行)
-	- [/dev/disk*のgroupに入る](#devdiskgroup入)
-- [Plop Boot Managerをつかうやり方(未解決)](#plop-boot-manager方未解決)
-- [VirtalBox GuestOSでUSB認識しない場合](#virtalbox-guestosusb認識場合)
+- [ROS lubuntuをvirtual boxで起動したい](#ros-lubuntu%E3%82%92virtual-box%E3%81%A7%E8%B5%B7%E5%8B%95%E3%81%97%E3%81%9F%E3%81%84)
+- [VirtualBox ExtensionPackのinstall](#virtualbox-extensionpack%E3%81%AEinstall)
+- [/dev/disk*を仮想ドライブに割当、起動](#devdisk%E3%82%92%E4%BB%AE%E6%83%B3%E3%83%89%E3%83%A9%E3%82%A4%E3%83%96%E3%81%AB%E5%89%B2%E5%BD%93%E8%B5%B7%E5%8B%95)
+        - [vmdk作成](#vmdk%E4%BD%9C%E6%88%90)
+        - [Virtual box登録](#virtual-box%E7%99%BB%E9%8C%B2)
+    - [VirtualBox Guest Additionsのinstall](#virtualbox-guest-additions%E3%81%AEinstall)
+    - [VirtualBox Network設定の変更](#virtualbox-network%E8%A8%AD%E5%AE%9A%E3%81%AE%E5%A4%89%E6%9B%B4)
+    - [USB Joystickをlubuntuで使用](#usb-joystick%E3%82%92lubuntu%E3%81%A7%E4%BD%BF%E7%94%A8)
+    - [ROS lubuntu USBを勝手にmountしないようにする](#ros-lubuntu-usb%E3%82%92%E5%8B%9D%E6%89%8B%E3%81%ABmount%E3%81%97%E3%81%AA%E3%81%84%E3%82%88%E3%81%86%E3%81%AB%E3%81%99%E3%82%8B)
+    - [毎回実施する手順](#%E6%AF%8E%E5%9B%9E%E5%AE%9F%E6%96%BD%E3%81%99%E3%82%8B%E6%89%8B%E9%A0%86)
+- [disk permissionの設定(調査中)](#disk-permission%E3%81%AE%E8%A8%AD%E5%AE%9A%E8%AA%BF%E6%9F%BB%E4%B8%AD)
+    - [/dev/disk2の権限変更](#devdisk2%E3%81%AE%E6%A8%A9%E9%99%90%E5%A4%89%E6%9B%B4)
+    - [VirtualBoxをroot権限で実行](#virtualbox%E3%82%92root%E6%A8%A9%E9%99%90%E3%81%A7%E5%AE%9F%E8%A1%8C)
+    - [/dev/disk*のgroupに入る](#devdisk%E3%81%AEgroup%E3%81%AB%E5%85%A5%E3%82%8B)
+- [Plop Boot Managerをつかうやり方(未解決)](#plop-boot-manager%E3%82%92%E3%81%A4%E3%81%8B%E3%81%86%E3%82%84%E3%82%8A%E6%96%B9%E6%9C%AA%E8%A7%A3%E6%B1%BA)
+- [VirtalBox GuestOSでUSB認識しない場合](#virtalbox-guestos%E3%81%A7usb%E8%AA%8D%E8%AD%98%E3%81%97%E3%81%AA%E3%81%84%E5%A0%B4%E5%90%88)
 
 <!-- /TOC -->
 
@@ -27,7 +27,8 @@
 VirtualBox、インストールしただけではUSB2.0をGuestOSで使えない。
 ExtensionPackのinstallが必要
 
-http://ameblo.jp/apple-ojisan/entry-11120073955.html
+- [ref] VirtualBoxでUSB2.0を認識させる方法  
+<http://ameblo.jp/apple-ojisan/entry-11120073955.html>
 
 
 

@@ -12,15 +12,16 @@
 
 ## image file
 
-内蔵のWifi, Bluetooth deviceを使用できるように、公式ではなく以下のubuntu imageからinstllする。
-https://plus.google.com/+IanMORRISON/posts/S7WHKnq4MQS  
+- 内蔵のWifi, Bluetooth deviceを使用できるように、公式ではなく以下のubuntu imageからinstllする。  
+<https://plus.google.com/+IanMORRISON/posts/S7WHKnq4MQS>  
 filename : ubuntu-14.04.2-desktop-linuxium-ics.iso
 
-.isoからブートUSBの作成は、以下参照
-http://qiita.com/TakeoChan/items/3ab34a4eb09d8edeb998
+- .isoからブートUSBの作成は、以下参照  
+[ref] MacでUbuntu USBブートを作る。  
+<http://qiita.com/TakeoChan/items/3ab34a4eb09d8edeb998>
 
-[reference]  
-http://liliputing.com/2015/07/install-ubuntu-14-04-lts-on-the-2gb-intel-compute-stick.html
+- [ref] Install Ubuntu 14.04 LTS on the 2GB Intel Compute Stick  
+<http://liliputing.com/2015/07/install-ubuntu-14-04-lts-on-the-2gb-intel-compute-stick.html>
 
 
 ## ubuntu install
@@ -42,13 +43,14 @@ http://liliputing.com/2015/07/install-ubuntu-14-04-lts-on-the-2gb-intel-compute-
 HDMI Displayを挿していないと、画面共有が使えない。
 HDMIのダミープラグと、HDMI中継器（タイプAメス-タイプAメス）が必要。
 
-http://ascii.jp/elem/000/001/019/1019910/
+<http://ascii.jp/elem/000/001/019/1019910/>
 
 
 
 VNCはunityが動かない？設定が大変なため、デスクトップ共有を使用
 
-http://webnetforce.net/ubuntu-14-04でデスクトップ共有を使い、macから操作する/
+- [ref] Ubuntu 14.04でデスクトップ共有を使い、Macから操作する  
+<https://webnetforce.net/ubuntu-14-04でデスクトップ共有を使い、macから操作する/>
 
 
 

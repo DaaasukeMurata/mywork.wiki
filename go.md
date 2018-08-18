@@ -17,7 +17,8 @@ fi
 ```
 
 
-# VS Code 設定
+# VS Code
 
+- [ref] WindowsのVisual Studio CodeでGo言語の開発環境を作る(2017年7月版)  
 http://blog.shibata.tech/entry/2017/07/20/211442
 

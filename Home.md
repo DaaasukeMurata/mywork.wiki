@@ -1,5 +1,5 @@
 ## prgraming language
-- [python](python)
+- [Python](python)
 - [JavaScript](javascript)
 - [Go](go)
 

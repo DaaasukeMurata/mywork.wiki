@@ -1,18 +1,18 @@
 <!-- TOC -->
 
-- [Ruby環境](#ruby環境)
-    - [rbenv install](#rbenv-install)
-    - [ruby install](#ruby-install)
-    - [bundler install](#bundler-install)
-    - [My SQL install](#my-sql-install)
+- [Ruby環境](#ruby%E7%92%B0%E5%A2%83)
+  - [rbenv install](#rbenv-install)
+  - [ruby install](#ruby-install)
+  - [bundler install](#bundler-install)
+  - [My SQL install](#my-sql-install)
 - [Rails](#rails)
-    - [Rails環境作成](#rails環境作成)
-    - [Railsアプリ起動](#railsアプリ起動)
+  - [Rails環境作成](#rails%E7%92%B0%E5%A2%83%E4%BD%9C%E6%88%90)
+  - [Railsアプリ起動](#rails%E3%82%A2%E3%83%97%E3%83%AA%E8%B5%B7%E5%8B%95)
 - [UseMemo](#usememo)
-    - [config/routes.rbの"match"は、"get"になったみたい ver5.1](#configroutesrbのmatchはgetになったみたい-ver51)
-    - [cloud9で、rails s をするとき](#cloud9でrails-s-をするとき)
-    - [Git管理](#git管理)
-    - [HEROKUにデプロイする時](#herokuにデプロイする時)
+  - [config/routes.rbの"match"は、"get"になったみたい ver5.1](#configroutesrb%E3%81%AE%22match%22%E3%81%AF%22get%22%E3%81%AB%E3%81%AA%E3%81%A3%E3%81%9F%E3%81%BF%E3%81%9F%E3%81%84-ver51)
+  - [cloud9で、rails s をするとき](#cloud9%E3%81%A7rails-s-%E3%82%92%E3%81%99%E3%82%8B%E3%81%A8%E3%81%8D)
+  - [Git管理](#git%E7%AE%A1%E7%90%86)
+  - [HEROKUにデプロイする時](#heroku%E3%81%AB%E3%83%87%E3%83%97%E3%83%AD%E3%82%A4%E3%81%99%E3%82%8B%E6%99%82)
 
 <!-- /TOC -->
 
@@ -33,7 +33,8 @@ $ echo 'if which rbenv > /dev/null; then eval "$(rbenv init -)"; fi' >> ~/.bashr
 $ source ~/.bashrc
 ```
 
-http://qiita.com/ringo/items/4351c6aee70ed6f346c8
+- [ref] rbenv で ruby の環境を整える  
+<http://qiita.com/ringo/items/4351c6aee70ed6f346c8>
 
 ## ruby install
 
@@ -106,7 +107,8 @@ $ bundle install --path=vendor/bundle
 
 Windowsの場合、Node.jsのinstallも必要だった
 
-http://qiita.com/falcon8823/items/f4dc2b5a474869dff449
+- [ref] RailsInstaller on Windows 8.1 検証メモ  
+<http://qiita.com/falcon8823/items/f4dc2b5a474869dff449>
 
 
 ## Railsアプリ起動
@@ -143,7 +145,8 @@ previewは、Preview -> Preview Runnning Application
 
 ## Git管理
 
-https://railstutorial.jp/chapters/beginning?version=5.1#cha-beginning
+- [ref] Ruby on Rails Tutorial  
+<https://railstutorial.jp/chapters/beginning?version=5.1#cha-beginning>  
 1.4 Gitによるバージョン管理
 
 ``` sh
@@ -166,9 +169,8 @@ $ git push -u origin --all
 ## HEROKUにデプロイする時
 
 
-- HEROKUは、sqliteが使えない。代わりに、postgresqlを使う
-
-https://devcenter.heroku.com/articles/sqlite3
+- HEROKUは、sqliteが使えない。代わりに、postgresqlを使う  
+<https://devcenter.heroku.com/articles/sqlite3>
 
 - "pg"というpackageが、必要
 

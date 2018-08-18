@@ -29,15 +29,20 @@
 # ubuntu 14.04
 
 ## reference:
-http://qiita.com/mechamogera/items/2c21b125937b70a80aca
-https://tiryoh.com/blog/archives/859
-https://wiki.ubuntu.com/ARM/RaspberryPi#Download-1
+
+- [ref] Raspberry Pi 2にUbuntu 14.04を入れてみた  
+<http://qiita.com/mechamogera/items/2c21b125937b70a80aca>
+
+- [ref] Raspberry Pi 2にUbuntu 14.04をインストールする方法  
+<https://tiryoh.com/blog/archives/859>  
+
+- [ref] ubuntu wiki - RaspberryPi  
+<https://wiki.ubuntu.com/ARM/RaspberryPi>
 
 ## ubuntu 14.04 install
 
-Download
-https://wiki.ubuntu.com/ARM/RaspberryPi#Download-1
-
+Download  
+<https://wiki.ubuntu.com/ARM/RaspberryPi#Download-1>  
 file :2015-04-06-ubuntu-trusty.zip
 
 macでimageをsdカードに書き込み
@@ -115,9 +120,11 @@ rpi2$ vi ~/.bashrc
 export PS1="\[\e]0;\u@\h: \w\a\]${debian_chroot:+($debian_chroot)}\[\033[1;33m\]\h:\W$\[\033[0m\] "
 ```
 
-http://www.yoheim.net/blog.php?q=20140309
+- [ref] [Mac] ターミナルの$前の出力内容をカスタマイズする  
+<http://www.yoheim.net/blog.php?q=20140309>
 
-http://d.hatena.ne.jp/riocampos+tech/20130528/p6
+- [ref] プロンプトPS1の設定  
+<http://d.hatena.ne.jp/riocampos+tech/20130528/p6>
 
 
 
@@ -150,7 +157,8 @@ openbox &
 
 ## CUI起動
 
-http://note.kurodigi.com/ubuntu1404-cuilaunch/
+- [ref] Ubuntu14.04LTSをCUIで起動する方法  
+<http://note.kurodigi.com/ubuntu1404-cuilaunch/>
 
 ```
 rpi2$ sudo vi /etc/init/lightdm.override
@@ -162,7 +170,8 @@ manual
 
 vncでwifiの設定が出来ない場合
 
-http://askubuntu.com/questions/668411/failed-to-add-activate-connection-32-insufficient-privileges
+- [ref] Failed to add/activate connection. (32) Insufficient privileges  
+<http://askubuntu.com/questions/668411/failed-to-add-activate-connection-32-insufficient-privileges>
 
 ■初回のみ。
 
@@ -200,12 +209,13 @@ rpi2$ tightvncserver -geometry 640x480
 
 ## reference 
 
-http://wiki.ros.org/ja/indigo/Installation/Ubuntu
+- [ref] ROS Indigo の Ubuntu へのインストール  
+<http://wiki.ros.org/ja/indigo/Installation/Ubuntu>
 
 # ros indigo install
 
 ## 準備
-```
+```sh
 rpi2$ sudo sh -c 'echo "deb http://packages.ros.org/ros/ubuntu trusty main" > /etc/apt/sources.list.d/ros-latest.list'
 
  # 公開鍵の設定
@@ -216,17 +226,17 @@ rpi2$ sudo apt-get update
 ```
 
 ROSベース: (最小構成) ROSパッケージ, ビルド, 通信ライブラリ. GUIツールの付属なし. 
-```
+```sh
 rpi2$ sudo apt-get install ros-indigo-ros-base
 ```
 
 rosdep
-```
+```sh
 rpi2$ sudo rosdep init
 rpi2$ rosdep update
 ```
 
-```
+```sh
 rpi2$ vi ~/.bashrc
 
 source /opt/ros/indigo/setup.bash
@@ -235,14 +245,14 @@ rpi2$ source ~/.bashrc
 ```
 
 rosinstall
-```
+```sh
 rpi2$ sudo apt-get install python-rosinstall
 ```
 
 ## 環境設定
 
 catkin workspace
-```
+```sh
 rpi2$ mkdir -p ~/work/ros/src
 rpi2$ cd ~/work/ros/src
 rpi2$ catkin_init_workspace
@@ -256,7 +266,7 @@ source ~/work/ros/devel/setup.bash
 ```
 
 roscoreのPC名、自分のhost名設定
-```
+```sh
 rpi2$ vi ~/.bashrc
 
 export ROS_MASTER_URI=http://oftec-daisuke.local:11311
@@ -267,41 +277,45 @@ export ROS_HOSTNAME="rpi2-daisuke.local"
 
 ## vimインストール
 
-    sudo apt-get install vim
+```sh
+$ sudo apt-get install vim
+```
 
 .vimrc作成
 
-    $ cp /usr/share/vim/vimrc ~/.vimrc
-
+```sh
+$ cp /usr/share/vim/vimrc ~/.vimrc
+```
 
 ## color変更
 
 molokai.vimの取得
 
-    $ git clone https://github.com/tomasr/molokai
-    $ mv molokai/colors/molokai.vim ~/.vim/colors/
+```sh
+$ git clone https://github.com/tomasr/molokai
+$ mv molokai/colors/molokai.vim ~/.vim/colors/
+```
 
-
-・set nocompatible設定
-・color themeをmolokaiに変更
+- set nocompatible設定
+- color themeをmolokaiに変更
 
 ## .vimrc変更点
 
 [~/.vimrc]
-
-    pi@raspberrypi:~ $ diff /usr/share/vim/vimrc ~/.vimrc
-    15c15,16
-    < "set compatible
-    ---
-    > set nocompatible
-    > 
-    19c20,22
-    < "syntax on
-    ---
-    > syntax on
-    > colorscheme molokai
-    > set t_Co=256
-
+```sh
+pi@raspberrypi:~ $ diff /usr/share/vim/vimrc ~/.vimrc
+15c15,16
+< "set compatible
+---
+> set nocompatible
+> 
+19c20,22
+< "syntax on
+---
+> syntax on
+> colorscheme molokai
+> set t_Co=256
+```
 
 
 # lsのエイリアス設定
@@ -310,17 +324,20 @@ molokai.vimの取得
 
 [.bash_aliases]
 
-    alias la='ls -a'
-    alias ll='ls -la'
-    alias l='ls'
-    # export LSCOLORS=gxfxcxdxbxegedabagacad
+```bash
+alias la='ls -a'
+alias ll='ls -la'
+alias l='ls'
+# export LSCOLORS=gxfxcxdxbxegedabagacad
+```
 
 # ソフトupdate
 
-    sudo apt-get update
-    sudo apt-get upgrade
-    sudo rip-update
-
+```su
+sudo apt-get update
+sudo apt-get upgrade
+sudo rip-update
+```
 
 
 

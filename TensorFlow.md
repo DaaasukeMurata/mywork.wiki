@@ -2,28 +2,28 @@
 
 - [source build](#source-build)
     - [how to](#how-to)
-    - [効果](#効果)
-- [ROSと一緒に使用するための、TensorFlow install](#rosと一緒に使用するためのtensorflow-install)
+    - [効果](#%E5%8A%B9%E6%9E%9C)
+- [ROSと一緒に使用するための、TensorFlow install](#ros%E3%81%A8%E4%B8%80%E7%B7%92%E3%81%AB%E4%BD%BF%E7%94%A8%E3%81%99%E3%82%8B%E3%81%9F%E3%82%81%E3%81%AEtensorflow-install)
     - [PC ubuntu(x86)](#pc-ubuntux86)
     - [RaspberryPi ubuntu(ARM)](#raspberrypi-ubuntuarm)
-        - [tensorflow build済みbinary使用する方法。](#tensorflow-build済みbinary使用する方法)
-        - [tensorflow ソースからbuildする方法](#tensorflow-ソースからbuildする方法)
-        - [tensorlow 以外の、python libraries install](#tensorlow-以外のpython-libraries-install)
-- [以下、ROSと一緒に使わない場合](#以下rosと一緒に使わない場合)
-- [python 環境](#python-環境)
+        - [tensorflow build済みbinary使用する方法。](#tensorflow-build%E6%B8%88%E3%81%BFbinary%E4%BD%BF%E7%94%A8%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95)
+        - [tensorflow ソースからbuildする方法](#tensorflow-%E3%82%BD%E3%83%BC%E3%82%B9%E3%81%8B%E3%82%89build%E3%81%99%E3%82%8B%E6%96%B9%E6%B3%95)
+        - [tensorlow 以外の、python libraries install](#tensorlow-%E4%BB%A5%E5%A4%96%E3%81%AEpython-libraries-install)
+- [以下、ROSと一緒に使わない場合](#%E4%BB%A5%E4%B8%8Bros%E3%81%A8%E4%B8%80%E7%B7%92%E3%81%AB%E4%BD%BF%E3%82%8F%E3%81%AA%E3%81%84%E5%A0%B4%E5%90%88)
+- [python 環境](#python-%E7%92%B0%E5%A2%83)
     - [pyenv install](#pyenv-install)
-        - [pyenv install - macの場合](#pyenv-install---macの場合)
-        - [pyenv install - ubuntuの場合](#pyenv-install---ubuntuの場合)
-    - [anaconda install(mac/ubuntu 共通)](#anaconda-installmacubuntu-共通)
+        - [pyenv install - macの場合](#pyenv-install---mac%E3%81%AE%E5%A0%B4%E5%90%88)
+        - [pyenv install - ubuntuの場合](#pyenv-install---ubuntu%E3%81%AE%E5%A0%B4%E5%90%88)
+    - [anaconda install(mac/ubuntu 共通)](#anaconda-installmacubuntu-%E5%85%B1%E9%80%9A)
         - [install](#install)
-        - [実行環境の変更](#実行環境の変更)
+        - [実行環境の変更](#%E5%AE%9F%E8%A1%8C%E7%92%B0%E5%A2%83%E3%81%AE%E5%A4%89%E6%9B%B4)
         - [update](#update)
 - [Tensorflow](#tensorflow)
-    - [install](#install-1)
-        - [conda environment作成](#conda-environment作成)
+    - [install](#install)
+        - [conda environment作成](#conda-environment%E4%BD%9C%E6%88%90)
         - [Tensorflow install on conda](#tensorflow-install-on-conda)
-    - [使い方](#使い方)
-    - [動作確認](#動作確認)
+    - [使い方](#%E4%BD%BF%E3%81%84%E6%96%B9)
+    - [動作確認](#%E5%8B%95%E4%BD%9C%E7%A2%BA%E8%AA%8D)
     - [python package install](#python-package-install)
         - [matlibplot](#matlibplot)
         - [pandas](#pandas)
@@ -47,9 +47,11 @@ export TF_CPP_MIN_LOG_LEVEL=2
 
 ## how to
 
-http://blog.amedama.jp/entry/2017/03/08/223308
+- [ref] Python: Keras/TensorFlow の学習を CPU の拡張命令で高速化する (Mac OS X)  
+<http://blog.amedama.jp/entry/2017/03/08/223308>
 
-https://www.tensorflow.org/install/install_sources
+- Installing TensorFlow from Sources  
+<https://www.tensorflow.org/install/install_sources>
 
 ## 効果
 
@@ -65,7 +67,8 @@ rosと一緒に使用するため、結局systemにinstall
 
 ## PC ubuntu(x86)
 
-https://www.tensorflow.org/versions/master/get_started/os_setup.html
+- [ref] Installing TensorFlow  
+<https://www.tensorflow.org/versions/master/get_started/os_setup.html>
 
 ```
 # Ubuntu/Linux 64-bit
@@ -91,9 +94,11 @@ $ pip install pandas
 
 これだと、rpi2 + ubuntu14.04の環境では動かなかった。
 
-http://qiita.com/mix_dvd/items/6b38859148a988c3fe06
+- [ref] TensorFlowをRaspberryPIにインストールする手順  
+<http://qiita.com/mix_dvd/items/6b38859148a988c3fe06>
 
-https://github.com/samjabrahams/tensorflow-on-raspberry-pi
+- [ref] GitHub - TensorFlow for Raspberry Pi  
+<https://github.com/samjabrahams/tensorflow-on-raspberry-pi>
 
 
 ```
