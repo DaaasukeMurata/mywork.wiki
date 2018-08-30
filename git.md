@@ -1,13 +1,10 @@
 
-<!-- TOC -->
-
-- [GitHubで、画像用に空のbranch作成](#githubで画像用に空のbranch作成)
-- [branchの通常の使い方](#branchの通常の使い方)
-- [remote repository追加](#remote-repository追加)
-- [環境設定](#環境設定)
-- [初期化](#初期化)
-
-<!-- /TOC -->
+- [branchの通常の使い方](#branch%E3%81%AE%E9%80%9A%E5%B8%B8%E3%81%AE%E4%BD%BF%E3%81%84%E6%96%B9)
+- [conflict解消](#conflict%E8%A7%A3%E6%B6%88)
+- [GitHubで、画像用に空のbranch作成](#github%E3%81%A7%E7%94%BB%E5%83%8F%E7%94%A8%E3%81%AB%E7%A9%BA%E3%81%AEbranch%E4%BD%9C%E6%88%90)
+- [remote repository追加](#remote-repository%E8%BF%BD%E5%8A%A0)
+- [環境設定](#%E7%92%B0%E5%A2%83%E8%A8%AD%E5%AE%9A)
+- [初期化](#%E5%88%9D%E6%9C%9F%E5%8C%96)
 
 ## branchの通常の使い方
 
