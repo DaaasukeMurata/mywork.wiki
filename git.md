@@ -1,10 +1,25 @@
 
+- [差分ファイル取得](#%E5%B7%AE%E5%88%86%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E5%8F%96%E5%BE%97)
 - [branchの通常の使い方](#branch%E3%81%AE%E9%80%9A%E5%B8%B8%E3%81%AE%E4%BD%BF%E3%81%84%E6%96%B9)
 - [conflict解消](#conflict%E8%A7%A3%E6%B6%88)
 - [GitHubで、画像用に空のbranch作成](#github%E3%81%A7%E7%94%BB%E5%83%8F%E7%94%A8%E3%81%AB%E7%A9%BA%E3%81%AEbranch%E4%BD%9C%E6%88%90)
 - [remote repository追加](#remote-repository%E8%BF%BD%E5%8A%A0)
 - [環境設定](#%E7%92%B0%E5%A2%83%E8%A8%AD%E5%AE%9A)
 - [初期化](#%E5%88%9D%E6%9C%9F%E5%8C%96)
+
+## 差分ファイル取得
+
+- [ref]Gitで差分ファイルを抽出+zipファイル化する方法
+  <https://www.granfairs.com/blog/staff/git-archivediff>
+
+```sh
+$ git archive {branch/revision} `git diff --name-only {branch/revision}..{branch/revision} --diff-filter=ACMR` -o archive.zip
+```
+
+- `git archive`: 指定したrevisionのアーカイブを作成
+- `git diff --name-only`: 差分のファイル名を出力
+- `git diff --diff-filter=ACMR`: 削除されたファイルが、git archiveでエラーとなるため、A=追加、C=コピー、M=変更、R=リネームを対象に指定
+
 
 ## branchの通常の使い方
 
