@@ -1,5 +1,13 @@
+- [Formatter](#formatter)
 - [Install app in actual equipment without Apple Developer Program lisence](#install-app-in-actual-equipment-without-apple-developer-program-lisence)
 - [Theme color](#theme-color)
+
+# Formatter
+
+Swimatを使用。
+
+- [ref]Xcodeで使えるSwiftコードフォーマッター「Swimat」をつかってみた  
+  <https://qiita.com/toshi586014/items/1eab24c8e4b86fa10fb7>
 
 
 # Install app in actual equipment without Apple Developer Program lisence
