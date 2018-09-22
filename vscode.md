@@ -1,5 +1,6 @@
 <!-- TOC depthFrom:1 depthTo:6 insertAnchor:false orderedList:false updateOnSave:true withLinks:true -->
 
+- [日本語のbackspace問題](#%E6%97%A5%E6%9C%AC%E8%AA%9E%E3%81%AEbackspace%E5%95%8F%E9%A1%8C)
 - [言語毎に、インデントのサイズを規定する](#%E8%A8%80%E8%AA%9E%E6%AF%8E%E3%81%AB%E3%82%A4%E3%83%B3%E3%83%87%E3%83%B3%E3%83%88%E3%81%AE%E3%82%B5%E3%82%A4%E3%82%BA%E3%82%92%E8%A6%8F%E5%AE%9A%E3%81%99%E3%82%8B)
 - [Python 環境](#python-%E7%92%B0%E5%A2%83)
     - [Python Extention install](#python-extention-install)
@@ -17,6 +18,13 @@
 - [plugin install方法](#plugin-install%E6%96%B9%E6%B3%95)
 
 <!-- /TOC -->
+
+# 日本語のbackspace問題
+
+- [ref]Remove backspace control character  
+  <https://marketplace.visualstudio.com/items?itemName=satokaz.vscode-bs-ctrlchar-remover>
+
+- To handle with the basic function of VS Code without using this extension, input [\b] for search by typing ⌥⌘F and using .* (⌥⌘R), To search backspaces control character in the document. In addition, you can delete it by pressing Replace All (⌥⌘Enter).
 
 # 言語毎に、インデントのサイズを規定する
 
