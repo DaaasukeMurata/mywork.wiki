@@ -1,8 +1,8 @@
-- [Install to actual equipment without Apple Developer Program lisence](#install-to-actual-equipment-without-apple-developer-program-lisence)
+- [Install app in actual equipment without Apple Developer Program lisence](#install-app-in-actual-equipment-without-apple-developer-program-lisence)
 - [Theme color](#theme-color)
 
 
-# Install to actual equipment without Apple Developer Program lisence
+# Install app in actual equipment without Apple Developer Program lisence
 
 - [ref] 有料ライセンスなしでの実機インストール全工程解説  
   <https://dev.classmethod.jp/smartphone/run-on-devices-without-apple-developer-program-license/>
