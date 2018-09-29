@@ -1,13 +1,13 @@
 
-- [差分ファイル取得](#%E5%B7%AE%E5%88%86%E3%83%95%E3%82%A1%E3%82%A4%E3%83%AB%E5%8F%96%E5%BE%97)
-- [branchの通常の使い方](#branch%E3%81%AE%E9%80%9A%E5%B8%B8%E3%81%AE%E4%BD%BF%E3%81%84%E6%96%B9)
-- [conflict解消](#conflict%E8%A7%A3%E6%B6%88)
-- [GitHubで、画像用に空のbranch作成](#github%E3%81%A7%E7%94%BB%E5%83%8F%E7%94%A8%E3%81%AB%E7%A9%BA%E3%81%AEbranch%E4%BD%9C%E6%88%90)
-- [remote repository追加](#remote-repository%E8%BF%BD%E5%8A%A0)
-- [環境設定](#%E7%92%B0%E5%A2%83%E8%A8%AD%E5%AE%9A)
-- [初期化](#%E5%88%9D%E6%9C%9F%E5%8C%96)
+- [Retrive diff](#retrive-diff)
+- [Regular usage of branch](#regular-usage-of-branch)
+- [Resolve conflict](#resolve-conflict)
+- [Create empty branch in GitHub to upload image for README.md](#create-empty-branch-in-github-to-upload-image-for-readmemd)
+- [Add remote repository(ex. GitHub)](#add-remote-repositoryex-github)
+- [Create repository](#create-repository)
+- [Configuration before use](#configuration-before-use)
 
-## 差分ファイル取得
+## Retrive diff
 
 - [ref]Gitで差分ファイルを抽出+zipファイル化する方法
   <https://www.granfairs.com/blog/staff/git-archivediff>
@@ -21,7 +21,7 @@ $ git archive {branch/revision} `git diff --name-only {branch/revision}..{branch
 - `git diff --diff-filter=ACMR`: 削除されたファイルが、git archiveでエラーとなるため、A=追加、C=コピー、M=変更、R=リネームを対象に指定
 
 
-## branchの通常の使い方
+## Regular usage of branch
 
 ```sh
 # branch作成
@@ -55,9 +55,9 @@ $ git branch -d modify-README
 Deleted branch modify-README (was 9dc4f64).
 ```
 
-## conflict解消
+## Resolve conflict
 
-- [ref] Git でのコンフリクトの解消方法
+- [ref] Git でのコンフリクトの解消方法  
 <http://www-creators.com/archives/1938>
 
 
@@ -113,7 +113,8 @@ $ git commit -m "merge"
 ```
 
 
-## GitHubで、画像用に空のbranch作成
+## Create empty branch in GitHub to upload image for README.md
+GitHubで、画像用に空のbranch作成
 
 ```sh
 # ファイルを削除するので、作業とは別場所に再取得
@@ -141,10 +142,7 @@ $ git push origin images
 branch作成後は、GitHubのHPで画像追加を行ったほうがやりやすい。
 
 
-
-
-
-## remote repository追加
+## Add remote repository(ex. GitHub)
 
 ```sh
 # originとして、remote repository追加
@@ -156,20 +154,12 @@ origin	git@github.com:DaaasukeMurata/xxxxxx.git (push)
 $ git push -u origin --all
 ```
 
-
-## 環境設定
-
-```sh
-$ git config --global user.name "Daisuke Murata"
-$ git config --global user.email daaaaaasuke@gmail.com
-```
-
-## 初期化
+## Create repository
 
 ```sh
 $ cd workspace
 
-# repo作成
+# repository作成作成
 $ git init
 Initialized empty Git repository in ~/workspace/
 
@@ -177,5 +167,12 @@ Initialized empty Git repository in ~/workspace/
 $ git add -A
 
 # commit
-$ git commit -m "Initialize repository"
+$ git commit -m "First commit"
+```
+
+## Configuration before use
+
+```sh
+$ git config --global user.name "Daisuke Murata"
+$ git config --global user.email daaaaaasuke@gmail.com
 ```
