@@ -1,6 +1,17 @@
+- [TensorFlow lite for iOS Demo](#tensorflow-lite-for-ios-demo)
 - [Formatter](#formatter)
 - [Install app in actual equipment without Apple Developer Program lisence](#install-app-in-actual-equipment-without-apple-developer-program-lisence)
 - [Theme color](#theme-color)
+
+
+# TensorFlow lite for iOS Demo
+
+- [ref] TensorFlow GUIDE iOS demo app
+  <https://www.tensorflow.org/lite/demo_ios>  
+の通りに実施。
+
+- Xcode 10の環境でbuild errが出る。xCode tfcode_camera_exampleのproject - build settingで、Xcodeに促される通りに修正するとbuild成功。
+
 
 # Formatter
 
