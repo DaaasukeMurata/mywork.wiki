@@ -1,11 +1,14 @@
 
-- [Retrive diff](#retrive-diff)
-- [Regular usage of branch](#regular-usage-of-branch)
-- [Resolve conflict](#resolve-conflict)
-- [Create empty branch in GitHub to upload image for README.md](#create-empty-branch-in-github-to-upload-image-for-readmemd)
-- [Add remote repository(ex. GitHub)](#add-remote-repositoryex-github)
-- [Create repository](#create-repository)
-- [Configuration before use](#configuration-before-use)
+# Git
+
+- [Git](#git)
+  - [Retrive diff](#retrive-diff)
+  - [Regular usage of branch](#regular-usage-of-branch)
+  - [Resolve conflict](#resolve-conflict)
+  - [Create empty branch on GitHub to upload image for README.md](#create-empty-branch-on-github-to-upload-image-for-readmemd)
+  - [Add remote repository(ex. GitHub)](#add-remote-repositoryex-github)
+  - [Create repository](#create-repository)
+  - [Configuration before use](#configuration-before-use)
 
 ## Retrive diff
 
@@ -113,7 +116,8 @@ $ git commit -m "merge"
 ```
 
 
-## Create empty branch in GitHub to upload image for README.md
+## Create empty branch on GitHub to upload image for README.md
+
 GitHubで、画像用に空のbranch作成
 
 ```sh
