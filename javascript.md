@@ -1,27 +1,32 @@
 
 <!-- TOC -->
 
+- [forever](#forever)
 - [初回設定](#%E5%88%9D%E5%9B%9E%E8%A8%AD%E5%AE%9A)
-    - [macにnode.js install](#mac%E3%81%ABnodejs-install)
-    - [VS Code拡張機能 ESLintのinstall](#vs-code%E6%8B%A1%E5%BC%B5%E6%A9%9F%E8%83%BD-eslint%E3%81%AEinstall)
-    - [tsd install](#tsd-install)
-    - [eslint install](#eslint-install)
-    - [typings install](#typings-install)
-    - [VSCodeの設定](#vscode%E3%81%AE%E8%A8%AD%E5%AE%9A)
-        - [VSCode npmのpath設定](#vscode-npm%E3%81%AEpath%E8%A8%AD%E5%AE%9A)
-        - [VSCode 静的検証](#vscode-%E9%9D%99%E7%9A%84%E6%A4%9C%E8%A8%BC)
+  - [macにnode.js install](#mac%E3%81%ABnodejs-install)
+  - [VS Code拡張機能 ESLintのinstall](#vs-code%E6%8B%A1%E5%BC%B5%E6%A9%9F%E8%83%BD-eslint%E3%81%AEinstall)
+  - [tsd install](#tsd-install)
+  - [eslint install](#eslint-install)
+  - [typings install](#typings-install)
+  - [VSCodeの設定](#vscode%E3%81%AE%E8%A8%AD%E5%AE%9A)
+    - [VSCode npmのpath設定](#vscode-npm%E3%81%AEpath%E8%A8%AD%E5%AE%9A)
+    - [VSCode 静的検証](#vscode-%E9%9D%99%E7%9A%84%E6%A4%9C%E8%A8%BC)
 - [Projectごとの設定](#project%E3%81%94%E3%81%A8%E3%81%AE%E8%A8%AD%E5%AE%9A)
-    - [typings設定](#typings%E8%A8%AD%E5%AE%9A)
-    - [eslint設定](#eslint%E8%A8%AD%E5%AE%9A)
+  - [typings設定](#typings%E8%A8%AD%E5%AE%9A)
+  - [eslint設定](#eslint%E8%A8%AD%E5%AE%9A)
 - [ES2015の使用](#es2015%E3%81%AE%E4%BD%BF%E7%94%A8)
-    - [Babel（トランスパイラ）](#babel%E3%83%88%E3%83%A9%E3%83%B3%E3%82%B9%E3%83%91%E3%82%A4%E3%83%A9)
-    - [Webpack（バンドラ）](#webpack%E3%83%90%E3%83%B3%E3%83%89%E3%83%A9)
+  - [Babel（トランスパイラ）](#babel%E3%83%88%E3%83%A9%E3%83%B3%E3%82%B9%E3%83%91%E3%82%A4%E3%83%A9)
+  - [Webpack（バンドラ）](#webpack%E3%83%90%E3%83%B3%E3%83%89%E3%83%A9)
 - [npmのパッケージ管理](#npm%E3%81%AE%E3%83%91%E3%83%83%E3%82%B1%E3%83%BC%E3%82%B8%E7%AE%A1%E7%90%86)
-    - [npm init](#npm-init)
-    - [npm install](#npm-install)
-    - [npm list](#npm-list)
+  - [npm init](#npm-init)
+  - [npm install](#npm-install)
+  - [npm list](#npm-list)
 
 <!-- /TOC -->
+
+# forever 
+
+https://qiita.com/naga3/items/2b069bbf12087ba75bac
 
 # 初回設定
 
