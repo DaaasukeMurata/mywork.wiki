@@ -7,6 +7,7 @@
 - [Git](git)
 - [PlantUML](plantuml)
 - [Xcode](xcode)
+- [SublimeText](sublimetext)
 - [TensorFlow](tensorflow)
 - [VirtualBox](virtualbox)
 - [Rails](rails)
