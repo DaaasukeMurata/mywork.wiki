@@ -12,6 +12,9 @@ https://packagecontrol.io/installation
 
 ref: https://qiita.com/yuji0602/items/8b317680231060db20b8
 
+# 日本語入力のインライン表示
+
+- Package Control: Install Packageを選択しIMESupportをインストール
 
 # Settings
 
