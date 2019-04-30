@@ -5,9 +5,10 @@
 
 ```
 # コンテナ作成
-docker run 
+docker run &{REPOSITORY}
 
-
+# コンテナ削除
+docker rm &{CONTAINER NAME}
 ```
 
 # イメージ一覧
