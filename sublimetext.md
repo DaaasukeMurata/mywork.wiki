@@ -14,16 +14,22 @@ ref: https://qiita.com/yuji0602/items/8b317680231060db20b8
 
 # 日本語入力のインライン表示
 
-- Package Control: Install Packageを選択しIMESupportをインストール
+- Package Control: Install Packageから、「IMESupport」をインストール
 
 # Settings
 
-'''
+```
 {
-// 最後に開いていたファイルが勝手に開かれるのを抑制
+	"font_size": 12,
+
+	// 最後に開いていたファイルが勝手に開かれるのを抑制
 	"hot_exit": false,
 
-// 自動改行なし
-	"word_wrap": false
+	// 自動改行なし
+	"word_wrap": false,
+
+	// ステータスバーに、encodingと改行コード表示
+	"show_encoding": true,
+	"show_line_endings": true
 }
-'''
+```
