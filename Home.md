@@ -13,6 +13,7 @@
 - [Rails](rails)
 - [VS Code](vscode)
 - [Docker](docker)
+- [Global(gtags)](global)
 
 ## environment
 - [Mac](mac)
