@@ -3,3 +3,38 @@
 ## Docker install
 
 http://j-levia.hatenablog.jp/entry/2019/01/02/234032
+
+下記エラーが発生する場合、1度WSLを管理者権限で実行
+
+```
+$ docker ps
+docker: Cannot connect to the Docker daemon at unix:///var/run/docker.sock. Is the docker daemon running?.
+
+# serciceの状態を確認
+$sudo service docker status
+Docker is not running
+```
+
+
+
+`docker: failed to register layer: Error processing tar file(exit status 1): invalid argument.`のエラーで動作しない
+
+https://kagasu.hatenablog.com/entry/2019/02/11/200513
+
+Docker 17.09.1 からマウント時に使うようになった MS_SLAVE と言うのをWSLがサポートしていないのが原因らしく、下記のように17.09.0を使用して回避。
+
+```
+% curl -O https://download.docker.com/linux/debian/dists/stretch/pool/stable/amd64/docker-ce_17.09.0~ce-0~debian_amd64.deb
+% sudo dpkg -i docker-ce_17.09.0\~ce-0\~debian_amd64.deb
+% docker run hello-world
+Unable to find image 'hello-world:latest' locally
+latest: Pulling from library/hello-world
+9db2ca6ccae0: Pull complete
+Digest: sha256:4b8ff392a12ed9ea17784bd3c9a8b1fa3299cac44aca35a85c90c5e3c7afacdc
+Status: Downloaded newer image for hello-world:latest
+
+Hello from Docker!
+This message shows that your installation appears to be working correctly.
+...
+```
+
