@@ -16,6 +16,7 @@
 - [Global(gtags)](global)
 
 ## environment
+- [WSL](wsl)
 - [Mac](mac)
 - [Intel Stick PC](intel_stick_pc)
 - [Rasberry Pi](rasberrypi)
