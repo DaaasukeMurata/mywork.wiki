@@ -1,5 +1,15 @@
 # WSL
 
+## bash プロンプトを見やすくする
+
+bash 4.0以降であれば、環境変数`PROMPT_DIRTRIM`でプロンプトの階層表示を制限できる。`~/.bashrc`で設定。
+
+```
+daisuke@DTEN72198NB:/mnt/c/Users/00008567/OneDrive - デンソーテン/work/21mm_src$ export PROMPT_DIRTRIM=2
+daisuke@DTEN72198NB:.../work/21mm_src$
+```
+
+
 ## Docker install
 
 http://j-levia.hatenablog.jp/entry/2019/01/02/234032
