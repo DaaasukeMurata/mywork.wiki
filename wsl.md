@@ -1,5 +1,40 @@
 # WSL
 
+## wsl-openコマンド
+
+wsl-open
+
+https://github.com/4U6U57/wsl-open
+
+### install
+
+```
+# Get npm if you don't have it already
+sudo apt-get install -yqq npm
+
+# Install
+sudo npm install -g wsl-open
+```
+
+npm installでエラーが出る場合、npmにproxyの設定
+
+```
+# ERROR 
+ .
+ .
+npm ERR! If you are behind a proxy, please make sure that the
+npm ERR! 'proxy' config is set properly.  See: 'npm help config'
+ .
+ .
+
+
+# set proxy
+sudo npm -g config set proxy http://proxy.local.denso-ten.com:8080
+sudo npm -g config set https-proxy http://proxy.local.denso-ten.com:8080
+```
+
+
+
 ## bash プロンプトを見やすくする
 
 bash 4.0以降であれば、環境変数`PROMPT_DIRTRIM`でプロンプトの階層表示を制限できる。`~/.bashrc`で設定。
