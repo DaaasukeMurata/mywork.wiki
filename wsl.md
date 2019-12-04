@@ -33,6 +33,17 @@ sudo npm -g config set proxy http://proxy.local.denso-ten.com:8080
 sudo npm -g config set https-proxy http://proxy.local.denso-ten.com:8080
 ```
 
+## lsの色が見づらい（特にディレクトリ）
+
+https://github.com/seebi/dircolors-solarized
+
+Downloadを、~/.dircolorsに設定
+
+```
+git clone https://github.com/seebi/dircolors-solarized.git
+ln -s dircolors-solarized-master/dircolors.256dark .dircolors
+```
+
 
 
 ## bash プロンプトを見やすくする
