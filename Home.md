@@ -15,6 +15,8 @@
 - [VS Code](vscode)
 - [Docker](docker)
 - [Global(gtags)](global)
+- [Windows Terminal](windowsterminal)
+
 
 ## environment
 - [WSL](wsl)
