@@ -19,6 +19,12 @@
 
 <!-- /TOC -->
 
+# DefaultのTerminalを、Git bashに変更
+
+https://qiita.com/daikiozawa/items/48a9fe0e2898c7dd78ae
+
+
+
 # 日本語のbackspace問題
 
 - [ref]Remove backspace control character  

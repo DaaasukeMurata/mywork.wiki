@@ -1,20 +1,46 @@
-<!-- TOC -->
-
+- [Selenium](#selenium)
+  - [install](#install)
+    - [chrome driver install](#chrome-driver-install)
+- [windowsでの開発環境(WSLではなく)](#windowsでの開発環境wslではなく)
+  - [install](#install-1)
 - [unittest](#unittest)
-    - [sample code](#sample-code)
-    - [テストしたいModuleが（上位の）他のディレクトリにある](#%E3%83%86%E3%82%B9%E3%83%88%E3%81%97%E3%81%9F%E3%81%84module%E3%81%8C%E4%B8%8A%E4%BD%8D%E3%81%AE%E4%BB%96%E3%81%AE%E3%83%87%E3%82%A3%E3%83%AC%E3%82%AF%E3%83%88%E3%83%AA%E3%81%AB%E3%81%82%E3%82%8B)
-    - [複数testを一度に動作させる](#%E8%A4%87%E6%95%B0test%E3%82%92%E4%B8%80%E5%BA%A6%E3%81%AB%E5%8B%95%E4%BD%9C%E3%81%95%E3%81%9B%E3%82%8B)
-    - [coverage取得](#coverage%E5%8F%96%E5%BE%97)
-- [proxy環境下で、sudo pip install hogehoge](#proxy%E7%92%B0%E5%A2%83%E4%B8%8B%E3%81%A7sudo-pip-install-hogehoge)
-- [macで、matplotlibを動かす](#mac%E3%81%A7matplotlib%E3%82%92%E5%8B%95%E3%81%8B%E3%81%99)
-- [version共存](#version%E5%85%B1%E5%AD%98)
-    - [pyenv, pyenv-virtualenv, virtualenv](#pyenv-pyenv-virtualenv-virtualenv)
-    - [virtualenv](#virtualenv)
-        - [intall](#intall)
-        - [使い方](#%E4%BD%BF%E3%81%84%E6%96%B9)
-- [macでpipに失敗](#mac%E3%81%A7pip%E3%81%AB%E5%A4%B1%E6%95%97)
+  - [sample code](#sample-code)
+  - [テストしたいModuleが（上位の）他のディレクトリにある](#テストしたいmoduleが上位の他のディレクトリにある)
+  - [複数testを一度に動作させる](#複数testを一度に動作させる)
+  - [coverage取得](#coverage取得)
+- [proxy環境下で、sudo pip install hogehoge](#proxy環境下でsudo-pip-install-hogehoge)
+- [macで、matplotlibを動かす](#macでmatplotlibを動かす)
+- [version共存](#version共存)
+  - [pyenv, pyenv-virtualenv, virtualenv](#pyenv-pyenv-virtualenv-virtualenv)
+  - [virtualenv](#virtualenv)
+    - [intall](#intall)
+    - [使い方](#使い方)
+- [macでpipに失敗](#macでpipに失敗)
 
-<!-- /TOC -->
+# Selenium
+
+## install
+
+```
+pip install selenium
+```
+
+### chrome driver install
+
+```
+pip install chromedriver-binary-auto
+```
+
+を実行した後、ソースに`import chromedriver_binary`を記載
+```
+from selenium import webdriver
+import chromedriver_binary
+```
+
+参考URL
+
+https://watlab-blog.com/2019/08/10/chromedriver-path/#chromedriver123981249712473124343689012377124671254012489
+
 
 # windowsでの開発環境(WSLではなく)
 
