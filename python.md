@@ -1,8 +1,9 @@
 - [Selenium](#selenium)
-  - [install](#install)
-    - [chrome driver install](#chrome-driver-install)
+  - [selenium install](#selenium-install)
+  - [chrome driver install](#chrome-driver-install)
+  - [要求されたURLからデータを取り出せませんでした。のエラー（proxy）](#要求されたurlからデータを取り出せませんでしたのエラーproxy)
 - [windowsでの開発環境(WSLではなく)](#windowsでの開発環境wslではなく)
-  - [install](#install-1)
+  - [install](#install)
 - [unittest](#unittest)
   - [sample code](#sample-code)
   - [テストしたいModuleが（上位の）他のディレクトリにある](#テストしたいmoduleが上位の他のディレクトリにある)
@@ -19,13 +20,13 @@
 
 # Selenium
 
-## install
+## selenium install
 
 ```
 pip install selenium
 ```
 
-### chrome driver install
+## chrome driver install
 
 ```
 pip install chromedriver-binary-auto
@@ -42,6 +43,11 @@ import chromedriver_binary
 https://watlab-blog.com/2019/08/10/chromedriver-path/#chromedriver123981249712473124343689012377124671254012489
 
 
+## 要求されたURLからデータを取り出せませんでした。のエラー（proxy）
+
+https://atc.hateblo.jp/entry/2018/07/24/PythonでSeleniumを使い毎朝の業務を自動化させたらストレス
+
+
 # windowsでの開発環境(WSLではなく)
 
 ## install 
@@ -53,9 +59,6 @@ https://pythonlinks.python.jp/en/index.html
 - install時、「Add python to PATH」にチェックを入れる必要あり
 
 - WSLでdefault installされているversionがpython 3.8.10のため同じversionをinstalll(2022/3/4時点)
-
-
-
 
 # unittest
 
