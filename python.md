@@ -16,6 +16,21 @@
 
 <!-- /TOC -->
 
+# windowsでの開発環境(WSLではなく)
+
+## install 
+
+https://pythonlinks.python.jp/en/index.html
+
+からDLしてinstall
+
+- install時、「Add python to PATH」にチェックを入れる必要あり
+
+- WSLでdefault installされているversionがpython 3.8.10のため同じversionをinstalll(2022/3/4時点)
+
+
+
+
 # unittest
 
 ## sample code
