@@ -1,6 +1,6 @@
 - [Selenium](#selenium)
-  - [selenium install](#selenium-install)
-  - [chrome driver install](#chrome-driver-install)
+  - [install slenium and chrome driver](#install-slenium-and-chrome-driver)
+- [実行時、Proxyでエラー](#実行時proxyでエラー)
   - [要求されたURLからデータを取り出せませんでした。のエラー（proxy）](#要求されたurlからデータを取り出せませんでしたのエラーproxy)
 - [windowsでの開発環境(WSLではなく)](#windowsでの開発環境wslではなく)
   - [install](#install)
@@ -20,20 +20,22 @@
 
 # Selenium
 
-## selenium install
+## install slenium and chrome driver
 
-```
+selenium 本体
+
+```sh
 pip install selenium
 ```
 
-## chrome driver install
+chrome driver install。chromeのversionに合わせたDLが必要らしい。pipでinstallした後にchromeのupdateをした場合どうなるか不明。
 
-```
+```sh
 pip install chromedriver-binary-auto
 ```
 
 を実行した後、ソースに`import chromedriver_binary`を記載
-```
+```py
 from selenium import webdriver
 import chromedriver_binary
 ```
@@ -43,9 +45,31 @@ import chromedriver_binary
 https://watlab-blog.com/2019/08/10/chromedriver-path/#chromedriver123981249712473124343689012377124671254012489
 
 
+# 実行時、Proxyでエラー
+
+http_proxy、https_proxyの設定があると失敗する。
+
+```py
+import os
+
+# OSの環境変数に、http_proxy, https_proxyがあるとselenium起動に失敗するため無効化
+# localhostへのアクセスに失敗している？
+os.environ['http_proxy'] = ''
+os.environ['https_proxy'] = ''
+```
+
+[参考]
+
+https://dev.classmethod.jp/articles/python-script-proxy/
+
+
 ## 要求されたURLからデータを取り出せませんでした。のエラー（proxy）
 
 https://atc.hateblo.jp/entry/2018/07/24/PythonでSeleniumを使い毎朝の業務を自動化させたらストレス
+
+
+
+
 
 
 # windowsでの開発環境(WSLではなく)
