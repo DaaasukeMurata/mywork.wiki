@@ -1,6 +1,7 @@
 - [exe化](#exe化)
   - [install pyinstaller](#install-pyinstaller)
   - [run pyinstaller](#run-pyinstaller)
+  - [1ファイル化（外部バイナリも取り込み）](#1ファイル化外部バイナリも取り込み)
 - [Selenium](#selenium)
   - [install chrome driver](#install-chrome-driver)
   - [instal edge driver](#instal-edge-driver)
@@ -38,6 +39,14 @@ pip install pyinstaller
 # --onefileは1つのファイルにまとめる
 pyinstaller test_winexe.py --onefile
 ```
+
+## 1ファイル化（外部バイナリも取り込み）
+
+https://www.zacoding.com/post/python-selenium-to-exe/
+
+- --add-binary オプションを使用
+
+- 相対パスは記載を工夫
 
 
 # Selenium
