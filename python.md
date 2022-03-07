@@ -1,5 +1,6 @@
 - [Selenium](#selenium)
-  - [install slenium and chrome driver](#install-slenium-and-chrome-driver)
+  - [install chrome driver](#install-chrome-driver)
+  - [instal edge driver](#instal-edge-driver)
 - [実行時、Proxyでエラー](#実行時proxyでエラー)
   - [要求されたURLからデータを取り出せませんでした。のエラー（proxy）](#要求されたurlからデータを取り出せませんでしたのエラーproxy)
 - [windowsでの開発環境(WSLではなく)](#windowsでの開発環境wslではなく)
@@ -20,7 +21,7 @@
 
 # Selenium
 
-## install slenium and chrome driver
+## install chrome driver
 
 selenium 本体
 
@@ -43,6 +44,16 @@ import chromedriver_binary
 参考URL
 
 https://watlab-blog.com/2019/08/10/chromedriver-path/#chromedriver123981249712473124343689012377124671254012489
+
+## instal edge driver
+
+windowsの設定からinstall →　会社PCでは失敗する
+
+https://arakan-pgm-ai.hatenablog.com/entry/2018/01/10/080000
+
+↑は会社PCでは失敗するため、手動DLして実行
+
+https://qiita.com/uguisuheiankyo/items/e331ab59b881613908f3
 
 
 # 実行時、Proxyでエラー
