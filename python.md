@@ -1,3 +1,6 @@
+- [exe化](#exe化)
+  - [install pyinstaller](#install-pyinstaller)
+  - [run pyinstaller](#run-pyinstaller)
 - [Selenium](#selenium)
   - [install chrome driver](#install-chrome-driver)
   - [instal edge driver](#instal-edge-driver)
@@ -18,6 +21,24 @@
     - [intall](#intall)
     - [使い方](#使い方)
 - [macでpipに失敗](#macでpipに失敗)
+
+# exe化
+
+Pyinstallerを使用
+
+## install pyinstaller
+
+```sh
+pip install pyinstaller
+```
+
+## run pyinstaller
+
+```sh
+# --onefileは1つのファイルにまとめる
+pyinstaller test_winexe.py --onefile
+```
+
 
 # Selenium
 
