@@ -2,6 +2,7 @@
 # Git
 
 - [Git](#git)
+  - [git管理になっているが、更新したくないファイル](#git管理になっているが更新したくないファイル)
   - [Retrive diff](#retrive-diff)
   - [Regular usage of branch](#regular-usage-of-branch)
   - [Resolve conflict](#resolve-conflict)
@@ -9,6 +10,28 @@
   - [Add remote repository(ex. GitHub)](#add-remote-repositoryex-github)
   - [Create repository](#create-repository)
   - [Configuration before use](#configuration-before-use)
+
+
+## git管理になっているが、更新したくないファイル
+
+.gitignoreに記載していても、すでにgit管理のファイルは変更するとコミット対象になる。
+
+
+```sh
+git update-index --skip-worktree [ファイル名]
+```
+
+で対象外に変更可能
+
+設定の確認
+
+```sh
+git ls-files -v
+```
+
+https://qiita.com/usamik26/items/56d0d3ba7a1300625f92
+
+
 
 ## Retrive diff
 
