@@ -2,6 +2,7 @@
 - [Python](python)
 - [JavaScript](javascript)
 - [Go](go)
+- [Rust](rust)
 
 
 ## tools
