@@ -26,10 +26,16 @@ git update-index --skip-worktree [ファイル名]
 設定の確認
 
 ```sh
-git ls-files -v
+git ls-files -v | grep ^S
+
 ```
 
+戻すためのオプションは--no-skip-worktreeです。最初にnoが入っています。
+
+
 https://qiita.com/usamik26/items/56d0d3ba7a1300625f92
+
+
 
 
 
