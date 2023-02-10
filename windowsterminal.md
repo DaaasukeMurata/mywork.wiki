@@ -42,3 +42,34 @@ export LC_MESSAGES="ja_JP.utf8"
 
 https://ygkb.jp/3494
 
+# Git Bash .bashrc設定
+
+- openコマンド
+- ls
+- promptの表示ディレクトリ深さを制限
+
+```sh
+# open
+alias open="explorer"
+
+# 日本語文字化け
+export LC_ALL=ja_JP.utf8
+export LANG=ja_JP.utf8
+export LANGUAGE=ja_JP.utf8
+export LC_CTYPE="ja_JP.utf8"
+export LC_NUMERIC="ja_JP.utf8"
+export LC_TIME="ja_JP.utf8"
+export LC_COLLATE="ja_JP.utf8"
+export LC_MONETARY="ja_JP.utf8"
+export LC_MESSAGES="ja_JP.utf8"
+
+# ls
+alias ls='ls --color=auto'
+alias la='ls -a'
+alias ll='ls -la'
+alias l='ls'
+#export LSCOLORS=gxfxcxdxbxegedabagacad
+
+# prompt
+export PROMPT_DIRTRIM=2
+```

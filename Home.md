@@ -6,8 +6,8 @@
 
 
 ## tools
-- [Teams API](teams_api)
 - [Windows Terminal](windowsterminal)
+- [Teams API](teams_api)
 - [Git](git)
 - [PlantUML](plantuml)
 - [Xcode](xcode)
