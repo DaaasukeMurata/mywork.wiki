@@ -7,6 +7,7 @@
 
 ## tools
 - [Teams API](teams_api)
+- [Windows Terminal](windowsterminal)
 - [Git](git)
 - [PlantUML](plantuml)
 - [Xcode](xcode)
@@ -17,7 +18,6 @@
 - [VS Code](vscode)
 - [Docker](docker)
 - [Global(gtags)](global)
-- [Windows Terminal](windowsterminal)
 
 
 ## environment
