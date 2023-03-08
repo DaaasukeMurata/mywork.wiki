@@ -44,6 +44,18 @@ git clone https://github.com/seebi/dircolors-solarized.git
 ln -s dircolors-solarized-master/dircolors.256dark .dircolors
 ```
 
+## lsの、windowsのディレクトリの色が見づらい２
+
+Windows側のディレクトリは、`DIR`ではなく、`OTHER_WRITABLE`で設定。
+
+■ 変更方法
+
+- `dircolors -p > ~/.dircolors`を実行して、現在のdircolors設定を.dircolorsファイルに保存します。
+
+- エディタで.dircolorsファイルを開き、`OTHER_WRITABLE`行を編集。
+
+- .bashrcファイルなどのシェルの起動スクリプトで、次の行を追加して.dircolorsファイルを読み込みます。```eval "$(dircolors -b ~/.dircolors)"```の行追加。
+
 
 
 ## bash プロンプトを見やすくする
