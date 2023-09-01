@@ -31,6 +31,7 @@ npm ERR! 'proxy' config is set properly.  See: 'npm help config'
 # set proxy
 sudo npm -g config set proxy http://proxy.local.denso-ten.com:8080
 sudo npm -g config set https-proxy http://proxy.local.denso-ten.com:8080
+
 ```
 
 ## lsの色が見づらい（特にディレクトリ）
@@ -53,6 +54,12 @@ Windows側のディレクトリは、`DIR`ではなく、`OTHER_WRITABLE`で設�
 - `dircolors -p > ~/.dircolors`を実行して、現在のdircolors設定を.dircolorsファイルに保存します。
 
 - エディタで.dircolorsファイルを開き、`OTHER_WRITABLE`行を編集。
+
+
+```
+OTHER_WRITABLE 34;40 # dir that is other-writable (o+w) and not sticky
+```
+
 
 - .bashrcファイルなどのシェルの起動スクリプトで、次の行を追加して.dircolorsファイルを読み込みます。```eval "$(dircolors -b ~/.dircolors)"```の行追加。
 
