@@ -16,5 +16,5 @@ ttfファイルを全部選択して、右クリック -> install
 
 ## vscode 
 
-"editor.fontFamily": "UDEV Gothic 35NFLG",
+```"editor.fontFamily": "UDEV Gothic 35NFLG",```
 
