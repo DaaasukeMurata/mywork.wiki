@@ -34,6 +34,12 @@ portが別のプロセスで使われている。上の例だと80番。
 
 hostの81番を、コンテナの80番に割り当て。これを実行後、```http://localhost:81``` でアクセス
 
+## 名前をつけてimageをビルド
+
+ここで付けた名前が、```docker image ls```でも表示される
+
+```docker build &{Dockerファイルがあるpath} -t &{命名}```
+
 
 # docker composeとは
 
@@ -59,10 +65,23 @@ services:
 
 
 
-
 ## docker compose コマンド
 
 xxx.ymlがあるディレクトリで、```docker compose up``` で実行```docker compose down ``` で終了
+
+## docker compose内の、外のコンテナの指定
+
+Docker Composeで環境を構築すると、各Dockerが自動的に接続する「共通ネットワーク」が自動で生成される。
+
+そのネットワーク内では、各コンテナ名を指定することでIPアドレスやドメインの概念を必要とせず、接続可能。
+
+例：下記の、```host=mysql```　のところは、mysqlという別のコンテナを示している。
+```php
+<?php
+try{
+    $db = new PDO('mysql:host=mysql;dbname=mysql', 'root', '12345678');
+    $msg = 'Connection successfull';
+```
 
 
 # Dockerfile
@@ -84,6 +103,36 @@ CMD [ "nginx", "-g", "daemon off;" ]
 | RUN      | 実行                                                   |
 | ADD      | ファイルのコピー                                       |
 | CMD      | こんな実行時に、コンテナ内で自動実行するコマンドの指定 |
+
+# yml(docker compose up)と、Dockerfileの使い分け
+
+docker composeがbaseにあり、
+docker composeでは対応できない、詳細な設定をしたい場合、Dockerfileを使う。
+
+docker-compose.yml
+
+```yml
+version: '3.8'
+volumes:
+    mysql_db: {}
+    .
+    .
+    .
+  httpd:
+    build: ./apache/
+    volumes:
+      - ./htdocs:/var/www/html
+    ports:
+      - '8001:80'
+```
+
+./apache/Dockerfile
+``` Dockerfile
+FROM php:7.3-apache
+RUN docker-php-ext-install pdo_mysql
+```
+
+の、```build: ./apache/ ```で、Dockerfileを使ってビルド時にコマンドを実行している
 
 
 # イメージとコンテナ
@@ -139,44 +188,5 @@ CMD [ "nginx", "-g", "daemon off;" ]
 | コンテナ停止                       | docker compose stop   |
 | コンテナ破壊                       | docker compose rm     |
 
-# イメージ一覧
-
-```
-$ docker images
-REPOSITORY                           TAG                 IMAGE ID            CREATED             SIZE
-21mm-docker.dndev.net/integ/aditpf   latest              58cbf3d43318        8 days ago          4.97GB
-21mm-docker.dndev.net/integ/aditpf   <none>              8ef18c23fcab        3 months ago        3.26GB
-```
-
-
-# コンテナ
-
-## コンテナ一覧
-
-```
-# 全コンテナ
-$ docker ps -a
-CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS               NAMES
-4546b6a2908a        8ef18c23fcab        "/bin/bash"         4 weeks ago         Exited (0) 8 minutes ago                       aditpf
-
-# 動作中のコンテナ
-$ docker ps -a
-CONTAINER ID        IMAGE               COMMAND             CREATED             STATUS              PORTS               NAMES
-```
-
-## コンテナ削除
-
-```
-$ docker rm &{CONTAINER ID}
-```
-
-## コンテナ起動・停止
-
-```
-# 起動
-$ docker start &{CONTAINER ID}
-
-# 停止
-$ docker stop &{CONTAINER ID}
 ```
 
