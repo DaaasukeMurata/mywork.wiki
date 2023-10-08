@@ -21,6 +21,7 @@
 
 
 ## environment
+- [Font](font)
 - [WSL](wsl)
 - [Mac](mac)
 - [Intel Stick PC](intel_stick_pc)
