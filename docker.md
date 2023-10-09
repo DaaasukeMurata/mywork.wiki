@@ -276,4 +276,25 @@ scp -i &{pemファイル} &{コピー元localファイル ./*} ec2-user@ec2-x-xx
 dockerの実行。localでやるときと一緒 (EC2)
 
 
+# Docker Hub
 
+https://hub.docker.com/
+
+imageが公開されているサービス
+
+## 項目
+
+「Supported tags and respective Dockerfile links」：使用できる主要version
+
+![Alt text](img/docker_dockerhub.png)
+
+
+「Environment Variables」：設定できる環境変数
+
+![Alt text](img/docker_dockerhub2.png)
+
+## image種類
+
+- Official Image : 公式
+
+- Verified Publisher : 比較的安全 
