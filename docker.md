@@ -15,12 +15,43 @@ https://www.docker.com/ からDL
 
 - Use the WSL2 base engine : ONに。defaultもON
 
+# ユースケースごとコマンド
+
+## Dockerfileからbuildして実行
+
+``` sh
+# Dockerfileがある場所で実行
+docker build ./ -t &{任意のimage名}
+
+# コンテナ起動 -dは裏で実行
+docker run -d -p 8001:80 &{image名}
+
+# コンテナ停止
+docker ps -a  # コンテナ名確認
+docker stop &{コンテナ名}
+
+# image削除（もう使わないとき）
+docker rm &{コンテナ名}
+docker image rm &{image名}
+```
+
+## docker-compose.ymlファイルから実行
+``` sh
+# docker-compose.yml ファイルがある場所で実行
+
+# コンテナ起動 -dは裏で実行
+docker compose up -d
+
+# image削除
+docker compose down
+```
+
 
 # docker コマンド
 
-dockerコマンドは「何を」「どうする」「具体的な名前」の命名規則で成り立っている。
+dockerコマンドは「何を」「どうする」「具体的な名前」の命名規則。```docker image ls```、```docker image rm``` とか。
 
-```docker run```も、```docker container run [イメージ名]```を省略した形。
+省略されている場合、```docker run```も、```docker container run [イメージ名]```を省略した形。
 
 ```docker container run [イメージ名]```
 
@@ -188,5 +219,61 @@ RUN docker-php-ext-install pdo_mysql
 | コンテナ停止                       | docker compose stop   |
 | コンテナ破壊                       | docker compose rm     |
 
+
+# AWSを使ったコンテナ公開
+
+## AWS EC2 インスタンス作成
+
+- Amazon Linuxを選択
+
+- HTTP / HTTPSを有効にする
+
+- キーを作成し、pemファイルをDL
+
+- パブリックIPv4 DNSをメモっておく：例```ec2-xx-xxx-xxx-xx.ap-southeast-2.compute.amazonaws.com```
+
+- 終わったら、インスタンスの停止を忘れないこと。課金される。
+
+## EC2に、docker install
+
+login (local)
+``` sh
+ssh -i &{pemファイル} ec2-user@ec2-x-xxx-xxxx-xxx.ap-southeast-2.compute.amazonaws.com
 ```
+
+docker install (EC2)
+``` sh
+sudo yum install -y docker
+```
+
+docker 起動 (EC2)
+``` sh
+sudo systemctl start docker
+```
+
+dockerユーザgroup作成 (EC2)(反映には、一度logout必要)
+``` sh
+sudo usermod -aG docker ec2-user
+```
+
+起動時にdocker起動するよう設定 (EC2)
+``` sh
+sudo systemctl enable docker
+```
+
+## EC2にDockerfine転送 & 実行
+
+Dockerfileの設置先作成 (EC2)
+``` sh
+sudo mkdir /var/docker
+sudo chmod 777 /var/docker
+```
+
+ファイルを転送 (local)
+``` sh
+scp -i &{pemファイル} &{コピー元localファイル ./*} ec2-user@ec2-x-xxx-xxxx-xxx.ap-southeast-2.compute.amazonaws.com:/var/docker
+```
+dockerの実行。localでやるときと一緒 (EC2)
+
+
 
