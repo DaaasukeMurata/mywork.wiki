@@ -17,6 +17,38 @@ https://www.docker.com/ からDL
 
 # ユースケースごとコマンド
 
+## python + selenium 実行環境
+
+https://qiita.com/ryoheiszk/items/93b2d52eec370c09a22e
+
+毎回起動時
+
+```sh
+docker-compose up -d
+docker-compose exec app bash
+```
+
+環境の、python libs
+
+```sh
+root@ff8f06561b2c:/app# pip list
+Package     Version
+----------- -------
+autopep8    1.5.7
+pip         23.0.1
+pycodestyle 2.7.0
+selenium    3.141.0
+setuptools  57.5.0
+toml        0.10.2
+urllib3     1.26.5
+wheel       0.40.0
+
+[notice] A new release of pip is available: 23.0.1 -> 23.3
+[notice] To update, run: pip install --upgrade pip
+```
+
+
+
 ## Dockerfileからbuildして実行
 
 ``` sh
