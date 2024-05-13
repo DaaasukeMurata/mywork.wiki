@@ -34,6 +34,13 @@ sudo npm -g config set https-proxy http://proxy.local.denso-ten.com:8080
 
 ```
 
+npm installがうまくいかない場合、直接ファイルをパスの通ったフォルダにコピー
+
+```sh
+curl -o ./wsl-open https://raw.githubusercontent.com/4U6U57/wsl-open/master/wsl-open.sh
+sudo mv ./wsl-open /usr/bin
+```
+
 ## lsの色が見づらい（特にディレクトリ）
 
 https://github.com/seebi/dircolors-solarized
